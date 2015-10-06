@@ -29,7 +29,7 @@ I've since added a third:
 
 When I write a loop in Java, I start by thinking about termination and off-by-one errors.  I often put `continue` statements at the top of a loop instead of indenting the entire loop body with `if` statements.  `return` statements halt processing and exit the method/function.  `break` statements exit the loop but stay in the function.  At the end of all that, I'm once again left wondering why I was writing a loop in the first place.
 
-When I write a functional transformation, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important concern.
+When I write a functional transformation, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.
 
 # UncleJim
 

@@ -100,7 +100,7 @@ These transformations are lazy, they don't produce intermediate collections, and
 
 ## Production Ready
 
-UncleJim is currently (Oct 2015) in public beta, but we've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master), but IntelliJ IDEA reports higher coverage:
+UncleJim is currently (Oct 2015) in public beta, but we've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
 
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 

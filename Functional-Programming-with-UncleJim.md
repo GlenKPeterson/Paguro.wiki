@@ -41,7 +41,7 @@ It's a Java 8 API, not a separate language like Clojure or Scala.  The jar file
 
 By staticly importing UncleJim's StaticImports.*, you gain access to a number of simple methods for defining immutable data.  For instance, `vec()` creates a vector (which extends List).
 
-`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  The Java compiler can infer the types of the arguments to `tup()`.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments.  If you like, you can later extend UncleJim's tuples to make immutable classes of your own with fewer lines of code.  See this [example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
+`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments.  The Java compiler (and most IDEs) can infer the types of the arguments to `tup()`.  If you like, you can later extend UncleJim's tuples to make immutable classes of your own with fewer lines of code.  See this [example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
 
 Less common collection builders are `set()`, `map()`, `sortedSet()`, `sortedMap()`, etc. they pretty much do what you'd expect them to.
 

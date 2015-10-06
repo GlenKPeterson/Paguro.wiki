@@ -47,7 +47,7 @@ Less common collection builders are `set()`, `map()`, `sortedSet()`, `sortedMap(
 
 You're probably thinking, "Why should I care when Java has built in `Collections.unmodifiableList(Arrays.asList())` and `Collections.singletonList()?`"  Hey, if you want to keyboard all of that in, then read it all back later, I'm not going to argue with you.  But consider:
 
-* UncleJim uses immutable collections, so that when you have a vector of 100 integers and you call `myVec.append(101)`, it reuses most if the internal structure of the collection, only ever copying a maximum of 32 items to the new collection.  Adding an item to an unmodifiable list requires copying the entire list.
+* UncleJim uses immutable collections, so that when you have a vector of 1000 integers and you call `myVec.append(1001)`, it reuses most if the internal structure of the collection, only ever copying a maximum of 32 items to the new collection.  Adding an item to an unmodifiable list requires copying the entire list.
 
 * UncleJim also has unmodifiable collection wrappers, but unlike `Collections.unmodifiable___()` they deprecate the mutator methods so your IDE and compiler will warn you if you call them by accident.  [Jim's Immutable interfaces extend the Unmodifiable ones](https://github.com/GlenKPeterson/UncleJim/blob/master/inheritanceHierarchy.pdf) so they share this trait.
 

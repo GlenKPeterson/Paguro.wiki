@@ -55,8 +55,6 @@ You're probably thinking, "Why should I care when Java has built in `Collections
 
 ## Transformations
 
-**Tip:** When working with existing mutable collections that cannot be changed, it's most efficient to use the `xform()` wrapper (in StaticImports).  This treats the collection as a data source for a functional transformation.
-
 Transformations are like Java 8 streams, but instead of 43 different functional interfaces, Jim has only 3 generic ones.  `Function0` takes zero arguments, `Function1` takes one, and `Function2` takes 2.  Easy, right?  Instead of IntConsumer, use the type system to declare `Function1<Integer,?>`.
 
 Those 43 `java.util.function` interfaces have 11 different names for `apply()`.  UncleJim's Functions have just 2: `applyEx()` throws an exception, while `apply()` wraps that exception.  You still use the same lambda syntax with UncleJim that you would with Java 8 Streams, but without worrying about checked exceptions.
@@ -96,7 +94,9 @@ Transformable<T> filter(Function1<? super T,Boolean> predicate);
                Function1<? super U,Boolean> terminateWhen);
 ```
 
-These transformations are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why would I accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229):
+These transformations are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why would I accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
+
+**Tip:** When working with existing mutable collections that cannot be changed, it's most efficient to use the `xform()` wrapper (in StaticImports).  This treats the collection as a data source for a functional transformation.
 
 ## Production Ready
 

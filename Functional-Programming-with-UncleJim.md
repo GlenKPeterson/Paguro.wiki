@@ -96,13 +96,13 @@ Transformable<T> filter(Function1<? super T,Boolean> predicate);
 
 These transformations are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why would I accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
 
-**Tip:** If you are passed an existing mutable collections, it's most efficient to wrap in in `xform()` (from StaticImports).  This treats the collection as a data source for a functional transformation.
+**Tip:** If you are passed an existing mutable collection, it's most efficient to wrap it in `xform()` (from StaticImports).  This treats the collection as a data source for a functional transformation.
 
 ## Production Ready
 
-UncleJim is currently (Oct 2015) in public beta, but we've been using it in production at work since early 2015.  [Codecov.io shows 74% test coverage](https://codecov.io/github/GlenKPeterson/UncleJim?branch=master), but IntelliJ IDEA says test coverage is at 85%:
+UncleJim is currently (Oct 2015) in public beta, but we've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master), but IntelliJ IDEA reports higher coverage:
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 
 Jim is unlikely to have major API changes.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.
 
-Any feedback and contributions would be appreciated.
+Any feedback or contributions would be appreciated.

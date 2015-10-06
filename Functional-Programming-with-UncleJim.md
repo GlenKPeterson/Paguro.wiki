@@ -1,6 +1,6 @@
 What do you think about when you write code?  Are you thinking, "First I'm going to make this whiz, then make it bang!"  Or are you thinking, "Well, to make a whiz, I first need a Whiz class, which then needs a private constructor, a public static factory method, and then some fields to hold the whiz state, followed by some accessor methods...  Wait, why was I defining Whiz?"
 
-Unless a project is incredibly well defined, or something I've done before, I need to try some things out as I code.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals during this process.  Rigid data definitions are not helpful at this point.
+Unless a project is incredibly well defined, or something I've done before, I need to try some things out as I code.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
 
 # OOP
 I love Types because they

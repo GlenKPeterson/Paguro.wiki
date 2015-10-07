@@ -98,7 +98,7 @@ These transformations are lazy, they don't produce intermediate collections, and
 
 ## Production Ready
 
-Jim is unlikely to have major API changes.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
+UncleJim is unlikely to have major API changes.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
 
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 

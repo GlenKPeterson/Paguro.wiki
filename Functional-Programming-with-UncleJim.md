@@ -9,16 +9,14 @@ I love Types because they
 * make refactoring practical with large code bases (and easier with small ones)
 * check parameter and return types more easily/effectively than writing tests.
 
-But the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Especially in Java, you generally have to make your classes before writing any functions.  When I finally get around to writing those functions, the classes usually have to change.  I've started to consider defining classes as pre-work that must be done before I can start making code that does anything useful.
+That said, the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Especially in Java, you generally have to make your classes before writing any functions.  When I finally get around to writing those functions, the classes usually have to change.  I've started to consider defining classes as pre-work that must be done before I can start writing the code that does anything useful.
 
-What if you could define your functions first, make your project whiz and bang, then easily add good names for your data types?  Dynamic languages all work that way, but most never let you name your data types.  OOP has this process reversed.
-
-I want to start by making something useful, experimenting on my own and with the business.  Only when it works, am I ready to formalize the structures I used.  I also want all the data to be immutable by default.  Oh, and I use Java at my day job.
+What if you could define your functions first, make your project whiz and bang, then easily add good names for your data types?  Dynamic languages let you jump right to functions, but most never let you name your data types.
 
 # Clojure
 I started writing Java professionally in 1999 and was Sun Certified in 2002.  In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  But as the talk progressed, I realized two things about Clojure:
 
-* Immutability prevents at least as many errors as type safety
+* Immutability prevents as many errors and helps make your code readable as much as type safety does.
 * Formalizing (defining/naming) data structures before you write the code that uses them is a huge distraction.
 
 I've since added a third:
@@ -27,21 +25,21 @@ I've since added a third:
 
 # Loops vs. Functional Transformations
 
-When I write a loop in Java, I start by thinking about termination and off-by-one errors.  I often put `continue` statements at the top of a loop instead of indenting the entire loop body with `if` statements.  `return` statements halt processing and exit the method/function.  `break` statements exit the loop but stay in the function.  At the end of all that, I'm once again left wondering why I was writing a loop in the first place.
+Looping code is vulnerable to "off-by-one" boundary overflow/underflow, improper initialization, accidental exit, infinite loops, forgetting to update a counter, updating the wrong counter... Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data.
 
-When I write a functional transformation, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.
+With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.
 
 # UncleJim
 
-Enter [UncleJim](https://github.com/GlenKPeterson/UncleJim).  An API that enables an easier, safer style of Java programming by leveraging the immutability of Clojure inside the type-safe world of Java.  It takes advantages of Java's type inferencing by avoiding void return types, arrays, primatives, and checked exceptions in lambdas. It can decrease the amount of code you need to write by a factor of at 2x-3x while focusing you on using the right collections for the fastest possible code.
+Enter [UncleJim](https://github.com/GlenKPeterson/UncleJim).  An API that enables an easier, safer style of Java programming by leveraging the immutability of Clojure inside the type-safe world of Java.  It takes advantages of Java's type inferencing by avoiding void return types, arrays, primitives, and checked exceptions in lambdas. It can decrease the amount of code you need to write by a factor of at 2x-3x while focusing you on using the right collections for the fastest possible code.
 
-It's a Java 8 API, not a separate language like Clojure or Scala.  The jar file is only about 200K and it compiles and runs great under profile compact1.  It is available under a combined Apache 2.0 and Eclipse license due to the persistent collections being derivative works of the Clojure source code which is licensed under Eclipse.
+UncleJim is a Java 8 API, not a separate language like Clojure or Scala.  The jar file is only about 200K and it compiles and runs under profile compact1.  It is available under a combined Apache 2.0 and Eclipse license due to the persistent collections being derivative works of the Clojure source code which is licensed under Eclipse.
 
 ## Ad Hoc Data Definition
 
-By staticly importing UncleJim's StaticImports.*, you gain access to a number of simple methods for defining immutable data.  For instance, `vec()` creates a vector (which extends List).
+By statically importing UncleJim's StaticImports.*, you gain access to a number of simple methods for defining immutable data.  For instance, `vec()` creates a vector (which extends List).
 
-`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments.  The Java compiler (and most IDEs) can infer the types of the arguments to `tup()`.  If you like, you can later extend UncleJim's tuples to make immutable classes of your own with fewer lines of code.  See this [example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
+`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments.  The Java compiler (and most IDEs) can infer the types of the arguments to `tup()`.  [Extending UncleJim's tuples is a safe and easy way to make immutable classes of your own](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
 
 Less common collection builders are `set()`, `map()`, `sortedSet()`, `sortedMap()`, etc. they pretty much do what you'd expect them to.
 
@@ -51,7 +49,7 @@ You're probably thinking, "Why should I care when Java has built in `Collections
 
 * UncleJim also has unmodifiable collection wrappers, but unlike `Collections.unmodifiable___()` they deprecate the mutator methods so your IDE and compiler will warn you if you call them by accident.  [Jim's Immutable interfaces extend the Unmodifiable ones](https://github.com/GlenKPeterson/UncleJim/blob/master/inheritanceHierarchy.pdf) so they share this trait.
 
-* Why would you ever want to think about whether you're using `Collections.singletonList()` or `Arrays.asList()` and then remember to pass that to `Collections.unmodifiableList()`?  Call `vec()` instead.  It just does the right thing.
+* Why would you ever want to think about whether you're using `Collections.singletonList()` or `Arrays.asList()`?  Why remember to pass that to `Collections.unmodifiableList()`?  Just call `vec()` instead.
 
 ## Transformations
 

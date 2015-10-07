@@ -9,15 +9,13 @@ I love Types because they
 * make refactoring practical with large code bases (and easier with small ones)
 * check parameter and return types more easily/effectively than writing tests.
 
-That said, the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Especially in Java, you generally have to make your classes before writing any functions.  When I finally get around to writing those functions, the classes usually have to change.  I've started to consider defining classes as pre-work that must be done before I can start writing the code that does anything useful.
-
-What if you could define your functions first, make your project whiz and bang, then easily add good names for your data types?  Dynamic languages let you jump right to functions, but most never let you name your data types.
+That said, the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Unfortunately in Java, you generally have to make your classes before writing any functions.  Dynamic languages let you jump right to functions, some are better at letting you name your data types than others.  What if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types?
 
 # Clojure
-I started writing Java professionally in 1999 and was Sun Certified in 2002.  In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  But as the talk progressed, I realized two things about Clojure:
+I started writing Java professionally in 1999 and was Sun Certified in 2002.  In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  As the talk progressed, I realized two things about Clojure:
 
 * Immutability prevents as many errors and helps make your code readable as much as type safety does.
-* Formalizing (defining/naming) data structures before you write the code that uses them is a huge distraction.
+* Writing functions before formalizing (defining/naming) data structures is a huge win.
 
 I've since added a third:
 
@@ -53,11 +51,11 @@ You're probably thinking, "Why should I care when Java has built in `Collections
 
 ## Transformations
 
-Transformations are like Java 8 streams, but instead of 43 different functional interfaces, Jim has only 3 generic ones.  `Function0` takes zero arguments, `Function1` takes one, and `Function2` takes 2.  Easy, right?  Instead of IntConsumer, use the type system to declare `Function1<Integer,?>`.
+Transformations are like Java 8 Streams, but instead of 43 different functional interfaces, Jim has only 3 generic ones.  `Function0` takes zero arguments, `Function1` takes one, and `Function2` takes 2.  Easy, right?  Instead of IntConsumer, use the type system to declare `Function1<Integer,?>`.
 
 Those 43 `java.util.function` interfaces have 11 different names for `apply()`.  UncleJim's Functions have just 2: `applyEx()` throws an exception, while `apply()` wraps that exception.  You still use the same lambda syntax with UncleJim that you would with Java 8 Streams, but without worrying about checked exceptions.
 
-Clojure is perhaps one of the easiest languages to learn functional programming in.  That said, I found the sheer number of higher order functions overwhelming at first.  I kept asking people, “Which are the critical ones, and which are just convenience wrappers?”  For this reason, UncleJim has a limited selection of higher-order functions on its [Transformable](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/xform/Transformable.java#L42) interface which work on all collections and xform()'s.  They have been chosen as the most fundamental/useful, yet brief and easy to understand subset of all the possible functional transformations:
+Clojure is perhaps one of the easiest languages to learn functional programming in, but the sheer number of higher order functions is overwhelming.  I kept asking people, “Which are the critical ones, and which are just convenience wrappers?”  For this reason, UncleJim has a limited selection of higher-order functions on its [Transformable](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/xform/Transformable.java#L42) interface which work on all collections and xform()'s.  They have been chosen as the most fundamental/useful, yet brief and easy to understand subset of all the possible functional transformations:
 
 ```java
 // Return only the first numItems.
@@ -92,13 +90,13 @@ Transformable<T> filter(Function1<? super T,Boolean> predicate);
                Function1<? super U,Boolean> terminateWhen);
 ```
 
-These transformations are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why would I accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
+These transformations (except for foldLeft) are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
 
 **Tip:** If you are passed an existing mutable collection, it's most efficient to wrap it in `xform()` (from StaticImports).  This treats the collection as a data source for a functional transformation.
 
 ## Production Ready
 
-UncleJim is unlikely to have major API changes.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
+UncleJim is unlikely to have major API changes at this point.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
 
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 

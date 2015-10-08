@@ -1,6 +1,6 @@
 What do you think about when you write code?  Are you thinking, "First I'm going to make this whiz, then make it bang!"  Or are you thinking, "Well, to make a whiz, I first need a Whiz class, which then needs a private constructor, a public static factory method, and then some fields to hold the whiz state, followed by some accessor methods...  Wait, why was I defining Whiz?"
 
-Unless a project is incredibly well defined, or something I've done before, I need to try some things out as I code.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
+Unless a project is incredibly well defined, or something I've done before, I need to try ideas out as I code.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
 
 # OOP
 I love Types because they
@@ -12,14 +12,15 @@ I love Types because they
 That said, the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Unfortunately in Java, you generally have to make your classes before writing any functions.  Dynamic languages let you jump right to functions, some are better at letting you name your data types than others.  What if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types?
 
 # Clojure
-I started writing Java professionally in 1999 and was Sun Certified in 2002.  In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  As the talk progressed, I realized two things about Clojure:
+In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  As the talk progressed, I realized two things about Clojure:
 
 * Immutability prevents as many errors and helps make your code readable as much as type safety does.
 * Writing functions before formalizing (defining/naming) data structures is a huge win.
 
-I've since added a third:
+I've since added two more:
 
 * Functional Programming focuses you on choosing the right collections and avoids the distractions of looping.
+* Pure functions (referentially transparent / lacking side-effects) are much easier to test.
 
 # Loops vs. Functional Transformations
 
@@ -96,7 +97,7 @@ These transformations (except for foldLeft) are lazy, they don't produce interme
 
 ## Production Ready
 
-UncleJim is unlikely to have major API changes at this point.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We've been using it in production at work since early 2015.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
+UncleJim is unlikely to have major API changes at this point.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We're currently using it in production at work.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
 
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 

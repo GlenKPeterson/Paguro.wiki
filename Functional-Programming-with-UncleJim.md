@@ -1,15 +1,17 @@
 What do you think about when you write code?  Are you thinking, "First I'm going to make this whiz, then make it bang!"  Or are you thinking, "Well, to make a whiz, I first need a Whiz class, which then needs a private constructor, a public static factory method, and then some fields to hold the whiz state, followed by some accessor methods...  Wait, why was I defining Whiz?"
 
-Unless a project is incredibly well defined, or something I've done before, I need to try ideas out as I code.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
+Writing rigid data definitions before solidifying how that data will be processed is a distraction.  Almost every project I work on involves some degree of experimentation or prototyping.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
 
-# OOP
+# Types / Objects / Data Definitions
+Many people conflate objects with mutability.  That happens sometimes, but I like to avoid it whenever practical.
+
 I love Types because they
 * are compiler-verified documentation of function parameter types
 * give good names to data structures
 * make refactoring practical with large code bases (and easier with small ones)
 * check parameter and return types more easily/effectively than writing tests.
 
-That said, the discipline of Object Oriented Programming sometimes puts the cart before the horse.  Unfortunately in Java, you generally have to make your classes before writing any functions.  Dynamic languages let you jump right to functions, some are better at letting you name your data types than others.  What if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types?
+Dynamic languages let you jump right to functions.  Some are better at letting you name data structures than others.  Typically in Java, you generally have to make your classes before writing any functions.  What if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types later?
 
 # Clojure
 In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  As the talk progressed, I realized two things about Clojure:
@@ -20,7 +22,7 @@ In February 2014 I presented a comparison of refactoring in Java, Scala, and Clo
 I've since added two more:
 
 * Functional Programming focuses you on choosing the right collections and avoids the distractions of looping.
-* Pure functions (referentially transparent / lacking side-effects) are much easier to test.
+* Pure functions (referentially transparent / lacking side-effects) are much easier to test (and reason about).
 
 # Loops vs. Functional Transformations
 
@@ -30,7 +32,7 @@ With functional transformations, all those concerns disappear.  Instead of think
 
 # UncleJim
 
-Enter [UncleJim](https://github.com/GlenKPeterson/UncleJim).  An API that enables an easier, safer style of Java programming by leveraging the immutability of Clojure inside the type-safe world of Java.  It takes advantages of Java's type inferencing by avoiding void return types, arrays, primitives, and checked exceptions in lambdas. It can decrease the amount of code you need to write by a factor of at 2x-3x while focusing you on using the right collections for the fastest possible code.
+[UncleJim](https://github.com/GlenKPeterson/UncleJim) enables an easier, safer style of Java programming by leveraging the immutability of Clojure inside the type-safe world of Java.  It takes advantages of Java's type inferencing by avoiding void return types, arrays, primitives, and checked exceptions in lambdas. It can decrease the amount of code you need to write by a factor of at 2x-3x while focusing you on using the right collections for the fastest possible code.
 
 UncleJim is a Java 8 API, not a separate language like Clojure or Scala.  The jar file is only about 200K and it compiles and runs under profile compact1.  It is available under a combined Apache 2.0 and Eclipse license due to the persistent collections being derivative works of the Clojure source code which is licensed under Eclipse.
 
@@ -38,9 +40,9 @@ UncleJim is a Java 8 API, not a separate language like Clojure or Scala.  The j
 
 By statically importing UncleJim's StaticImports.*, you gain access to a number of simple methods for defining immutable data.  For instance, `vec()` creates a vector (which extends List).
 
-`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments.  The Java compiler (and most IDEs) can infer the types of the arguments to `tup()`.  [Extending UncleJim's tuples is a safe and easy way to make immutable classes of your own](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
+`tup()` creates a type-safe heterogeneous map.  OK, that's a mouthful.  You can use `tup()` instead of defining classes.  It actually returns a Tuple class of the appropriate number of generic arguments (currently up to 12).  The Java compiler (and most IDEs) can infer the types of the arguments to `tup()`.  [Extending UncleJim's tuples is a safe and easy way to make immutable classes of your own](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L79).
 
-Less common collection builders are `set()`, `map()`, `sortedSet()`, `sortedMap()`, etc. they pretty much do what you'd expect them to.
+Less common collection builders are `set()`, `map()`, `sortedSet()`, `sortedMap()`, etc. They pretty much do what you'd expect them to.
 
 You're probably thinking, "Why should I care when Java has built in `Collections.unmodifiableList(Arrays.asList())` and `Collections.singletonList()?`"  Hey, if you want to keyboard all of that in, then read it all back later, I'm not going to argue with you.  But consider:
 
@@ -91,7 +93,7 @@ Transformable<T> filter(Function1<? super T,Boolean> predicate);
                Function1<? super U,Boolean> terminateWhen);
 ```
 
-These transformations (except for foldLeft) are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers), so the performance hit is minimal.  Why accept any performance hit at all?  Because it allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  The 2% performance decrease often becomes totally eclipsed by a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
+These transformations (except for foldLeft) are lazy, they don't produce intermediate collections, and they can be immutably chained together.  Better yet, declaring an empty `xform()` on a collection is only 2% slower than a native forEach loop (measured with 30 million Integers).  But that 2% allows me to focus on picking collections that have the performance characteristics most appropriate for the data transformation I am performing.  Using the right collection typically results in a performance gain from O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
 
 **Tip:** If you are passed an existing mutable collection, it's most efficient to wrap it in `xform()` (from StaticImports).  This treats the collection as a data source for a functional transformation.
 
@@ -102,4 +104,4 @@ UncleJim is unlikely to have major API changes at this point.  It's called publi
 ![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
 
 
-Any feedback or contributions would be appreciated.
+Feedback and contributions are appreciated!

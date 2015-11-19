@@ -99,9 +99,6 @@ These transformations (except for foldLeft) are lazy, they don't produce interme
 
 ## Production Ready
 
-UncleJim is unlikely to have major API changes at this point.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We're currently using it in production at work.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage, but IntelliJ IDEA reports higher:
-
-![IntelliJ IDEA test coverage](https://github.com/GlenKPeterson/UncleJim/blob/master/testCoverage.png)
-
+UncleJim is unlikely to have major API changes at this point.  It's called public beta because it's in a burn-in period to prove its reliability and flexibility before being stamped version 1.0.  We're currently using it in production at work.  Codecov.io reports [![Code Coverage](http://codecov.io/github/GlenKPeterson/UncleJim/coverage.svg?branch=master)](http://codecov.io/github/GlenKPeterson/UncleJim?branch=master) test coverage.
 
 Feedback and contributions are appreciated!

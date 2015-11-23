@@ -66,3 +66,5 @@ counter.get(); // 3
 ```
 
 UncleJim used to have a MutableInteger and MutableReference, but they were not thread safe.  AtomicInteger and AtomicReference are thread-safe, performant, and very well designed.  Use them when you come across this limitation.
+
+The above code example was taken from [Function1Test.testMemoize()](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/function/Function1Test.java#L266) where we needed to count how many times a function was called to prove that it was being memoized.

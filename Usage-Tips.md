@@ -34,7 +34,7 @@ To recap, Itera***bles*** are immutable and are safe to share, even across threa
 
 #Variable used in lambda expression should be effectively final
 
-In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  In those rare occasions, you may be tempted to try something like the following illegal attempt to update the counter variable inside a lambda:
+In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  In those rare occasions, you may be tempted to try something like the following:
 ```java
 int counter = 0;
 Function1<Integer,String> f = i -> {
@@ -65,6 +65,6 @@ f.apply(1);    // "1st"
 counter.get(); // 3
 ```
 
-UncleJim used to have a MutableInteger and MutableReference, but they were not thread safe.  AtomicInteger and AtomicReference are thread-safe, performant, and very well designed.  Use them when you come across this limitation.
+AtomicInteger and AtomicReference are thread-safe, performant, and very well designed.  Use them when you come across this limitation.
 
 The above code example was taken from [Function1Test.testMemoize()](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/function/Function1Test.java#L266) where we needed to count how many times a function was called to prove that it was being memoized.

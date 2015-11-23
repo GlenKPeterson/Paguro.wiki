@@ -32,13 +32,13 @@ Ultimately, Transformable took the place of a sequence abstraction in UncleJim. 
 
 To recap, Itera***bles*** are immutable and are safe to share, even across threads.  But Itera***tors*** should be treated like nuclear waste and not handled directly when they can be avoided.  Everything in UncleJim implements Itera*ble*, but don't be tempted to touch an Itera*tor*!
 
-#Variable used in lamba expression should be effectively final
+#Variable used in lambda expression should be effectively final
 
 In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  In those rare occasions, you may be tempted to try something like the following illegal attempt to update the counter variable inside a lambda:
 ```java
 int counter = 0;
 Function1<Integer,String> f = i -> {
-    // ERROR: Variable used in lamba expression should be effectively final
+    // ERROR: Variable used in lambda expression should be effectively final
     counter++;
     return ordinal(i);
 });

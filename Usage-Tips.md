@@ -18,7 +18,7 @@ ILLEGAL:
 // });
 ```
 
-The best way to deal with this situation is to use java.util.concurrent.atomic.AtomicXxxxx.  For instance:
+The best work-around for this Java 8 limitation is to use java.util.concurrent.atomic.AtomicXxxxx:
 
 ```java
 final AtomicInteger counter = new AtomicInteger(0);

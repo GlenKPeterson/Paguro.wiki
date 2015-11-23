@@ -42,7 +42,7 @@ UncleJim used to have a MutableInteger and MutableReference, but they were not t
 
 #Don't use Iterators
 
-Use Itera*bles* to your heart's content, but avoid using Itera*tors* (and ListIterators) directly unless you are developing your own collections or transformation API.  Itera*tors* are single-shot, mutable, and not at all concurrency friendly.  Why are they the lowest common denominator of UncleJim?  In a word: speed, but also UncleJim had to support Itera*tors* for backward compatibility with existing Java collections, so there was no way to get rid of them.  Might as well take advantage of their speed since they have to hang around.
+Use Itera***bles*** to your heart's content, but avoid using Itera***tors*** (and ListIterators) directly unless you are developing your own collections or transformation API.  Itera*tors* are single-shot, mutable, and not at all concurrency friendly.  UncleJim has to support Iterators for backward compatibility with existing Java collections, so there was no way to get rid of them.  Might as well take advantage of their speed since they have to hang around.
 
 UncleJim tried two alternatives.  One was based on the Clojure idea of a sequence: immutable, lazy, and cached.  The signature looked something like this:
 
@@ -53,7 +53,7 @@ interface Sequence1<T> {
 }
 ```
 
-Unfortunately, it was at least 10x slower than using iterators.  Another attempt was to make a single-shot, but still thread-safe, sequence that wraps each item in an Option.  You would check whether that Option is None to see if you've passed the last element or not.  This attempt was only about 3x slower than native iterators.
+Unfortunately, at 30 Million items it was at least 50x slower than using Iterators.  Another attempt was a single-shot, but still thread-safe, sequence that wraps each item in an Option.  You would check whether that Option is None to see if you've passed the last element or not.  This attempt was only about 3x slower than native iterators.
 
 ```java
 interface Sequence2<T> {
@@ -63,4 +63,4 @@ interface Sequence2<T> {
 
 Ultimately, Transformable took the place of a sequence abstraction in UncleJim.  It's safe, easy to use, and about 98% as fast as native Java iteration.  If you really need to pretend you have a Sequence1, Transformable has take(1) and drop(1) that you can use like first() and rest() in a pinch.  I thought about making Transformable actually implement Sequence1, but I couldn't find any case where it would be a benefit.  Everything you can do with Sequence1 you can do faster and just as clearly with Transformable.  Learn how to use it.
 
-To recap, Itera*bles* are immutable and you can be loose and free with how you use them.  But Itera*tors* should be treated like nuclear waste and not handled directly when they can be avoided.  Everything in UncleJim implements Itera*ble*.  Don't be tempted to touch an Itera*tor*!
+To recap, Itera***bles*** are immutable and you can be loose and free with how you use them.  But Itera***tors*** should be treated like nuclear waste and not handled directly when they can be avoided.  Everything in UncleJim implements Itera*ble*.  Don't be tempted to touch an Itera*tor*!

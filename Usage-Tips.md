@@ -9,17 +9,18 @@ This makes a lightweight transformation builder using the original mutable colle
 
 #Variable used in lamba expression should be effectively final
 
-Use java.util.concurrent.atomic.AtomicXxx.  For instance:
-
+ILLEGAL:
 ```java
-// ILLEGAL: Variable used in lamba expression should be effectively final
 // int counter = 0;
 // Function1<Integer,String> f = i -> {
 //     counter++;
 //     return ordinal(i);
 // });
+```
 
-// Ideal replacement:
+The best way to deal with this situation is to use java.util.concurrent.atomic.AtomicXxxxx.  For instance:
+
+```java
 final AtomicInteger counter = new AtomicInteger(0);
 Function1<Integer,String> f = i -> {
     counter.getAndIncrement();

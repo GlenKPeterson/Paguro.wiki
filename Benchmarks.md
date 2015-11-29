@@ -35,7 +35,7 @@ private static final BinaryOperator<String> longestStrBinOp =
         (a, b) -> a.length() > b.length() ? a : b;
 ```
 
-Here are the 4 equivalent ways of reducing this:
+Here are the 4 equivalent ways of reducing this: Java 8 streams, UncleJim xforms, for-each loop, and C-style for-loop.
 ```java
 // Score: 240 ops/sec streamList
 intList.stream().reduce("", longestStrBinOp);

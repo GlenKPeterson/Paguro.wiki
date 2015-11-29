@@ -57,7 +57,7 @@ for (int i = 0; i < NUM_ITEMS; i++) {
 
 #Integer Performance
 
-But [Angelika Langer's blog made Java Generics comprehensible to me](http://www.angelikalanger.com/GenericsFAQ/JavaGenericsFAQ.html) and she's been my hero since then.  So when she published, ["How Fast are Java 8 Streams"](https://jaxenter.com/follow-up-how-fast-are-the-java-8-streams-122522.html) I thought I'd compare results.  This is *not* what UncleJim was designed to do.  Heck, it's not what *Java* was designed to do.  If you want to do primitive integer array operations really fast, use C.  But it's interesting and informative nonetheless.
+[Angelika Langer's blog made Java Generics comprehensible to me](http://www.angelikalanger.com/GenericsFAQ/JavaGenericsFAQ.html) and she's been my hero since then.  So when she published, ["How Fast are Java 8 Streams"](https://jaxenter.com/follow-up-how-fast-are-the-java-8-streams-122522.html) I thought I'd compare results.  This is *not* what UncleJim was designed to do.  Heck, it's not what *Java* was designed to do.  If you want to do primitive integer array operations really fast, use C or Go.  But it's interesting and informative nonetheless.
 
 ```
 $java -jar target/benchmarks.jar MyBenchmark -f 3 -i 4 -wi 1

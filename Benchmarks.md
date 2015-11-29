@@ -72,7 +72,7 @@ MyBenchmark.xformMathMax          thrpt   12   233.774 ±  24.085  ops/s
 MyBenchmark.streamMathMax         thrpt   12   231.212 ±   9.812  ops/s
 ```
 
-Here we build the test data.  There are three sets of data.  `ints` is a primitive array of random primitive `int`s.  `intObjs` is an ArrayList of Integer objects.
+Here we build the test data.  There are two sets of data.  `ints` is a primitive array of random numbers.  `intObjs` is an identical ArrayList<Integer>.
 ```java
     private static final int NUM_ITEMS = 500000;
     private static final Random prng = new Random();

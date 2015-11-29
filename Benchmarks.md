@@ -29,8 +29,10 @@ MyBenchmark.forILoop              thrpt   12   229.116 ±  34.975  ops/s
 
 We also have two versions of the longest-string function, but they are equivalent:
 ```java
-    private static final Function2<String,String,String> longestStr = (a, b) -> a.length() > b.length() ? a : b;
-    private static final BinaryOperator<String> longestStrBinOp =     (a, b) -> a.length() > b.length() ? a : b;
+private static final Function2<String,String,String> longestStr =
+        (a, b) -> a.length() > b.length() ? a : b;
+private static final BinaryOperator<String> longestStrBinOp =
+        (a, b) -> a.length() > b.length() ? a : b;
 ```
 
 Here are the 4 equivalent ways of reducing this:

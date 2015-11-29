@@ -18,13 +18,13 @@ MyBenchmark.forILoop              thrpt   12   229.116 ±  34.975  ops/s
 
 `intList` is an ArrayList of Strings that represent ordinal numbers: "1st", "2nd", "3rd", "4th", "5th"...
 ```java
-    private static final List<String> intList = new ArrayList<>(NUM_ITEMS);
-    static {
-        System.out.println("Building data...");
-        for (int i = 0; i < NUM_ITEMS; i++) {
-            intList.add(ordinal(i));
-        }
+private static final List<String> intList = new ArrayList<>(NUM_ITEMS);
+static {
+    System.out.println("Building data...");
+    for (int i = 0; i < NUM_ITEMS; i++) {
+        intList.add(ordinal(i));
     }
+}
 ```
 
 We also have two versions of the longest-string function, but they are equivalent:

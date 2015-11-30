@@ -119,7 +119,7 @@ Arrays.stream(ints)
       .reduce(Integer.MIN_VALUE, Math::max);
 ```
 
-Here we have Java 8 streams at their finest.  They went through the trouble of providing 43 different interfaces to account for void returns and primitives and this is where it pays off.  Personally, if I really needed speed for arithmetic operations, I'd code it 1972-style.  But this is really fast for functional programming.
+Java 8 provides 43 different functional interfaces to account for void returns and primitives and this is where it pays off.  Personally, I find UncleJim's 3 generic interfaces easier to understand.  If I really needed speed for arithmetic operations, I'd code it 1972-style.  But you gotta hand it to the Java 8 guys here - this is really fast for functional programming.
 
 ```java
 // Score: 715 ops/sec xformLambda
@@ -127,11 +127,11 @@ xform(intObjs)
         .foldLeft(Integer.valueOf(Integer.MIN_VALUE), (a, b) -> a > b ? a : b);
 ```
 
-Don't run away screaming just yet.  Yes, for something better done in C, UncleJim Xforms are pretty bad.  I mean, Java 8 streams are almost 3x faster.  There are several reasons for this:
+Don't run away screaming just yet.  Yes, for something better done in C, UncleJim xforms are pretty bad.  I mean, Java 8 streams are almost 3x faster.  There are several reasons for this:
  - UncleJim doesn't use primitives.  In this case, we run into slowness due to comparing Integer objects instead of primitive ints: `a.intValue() > b.intValue()`.
  - UncleJim doesn't update in place.  It makes return objects and updates the "max" variable internally on each iteration whether it has changed or not.
 
-When I think of the hundreds of thousands of lines of Java code at my current job, we don't to this.  We don't even use arrays because we heed Josh Bloch's advice and prefer generic collections.  If we need a max or min on our business data, we do it in a native SQL database query - not in Java at all.
+There are hundreds of thousands of lines of Java code at my current job, and none of them do this.  We don't even use arrays because we heed Josh Bloch's advice and prefer generic collections.  If we need a max or min on our business data, we do it in a native SQL database query - not in Java at all.
 
 ```java
 // Score: 688 ops/sec
@@ -148,7 +148,7 @@ xform(intObjs)
         .foldLeft(Integer.valueOf(Integer.MIN_VALUE), Math::max);
 ```
 
-Boxing hurts.  The problem here is that both the previous maximum Integer and the current Integer being tested need to be converted to primitive `int`s before being passed to `Math.max(int a, int b)`.  That function then returns another primitive `int` which needs to be converted back to an Integer for the next round.  Ouch!  Don't do this!  It's as slow as the String operations, which defeats the point of using primitives altogether.
+Ouch - boxing hurts!  The problem here is that both the previous maximum Integer and the current Integer being tested need to be converted to primitive `int`s before being passed to `Math.max(int a, int b)`.  That function then returns another primitive `int` which needs to be converted back to an Integer for the next round.  Ouch!  Don't do this!  It's as slow as the String operations, which defeats the point of using primitives altogether.
 
 ```java
 // Score: 231 ops/sec streamMathMax
@@ -156,8 +156,8 @@ intObjs.stream()
        .reduce(Integer.MIN_VALUE, Math::max);
 ```
 
-Java 8 streams and UncleJim Xforms perform the same in this scenario.  So much time is taken up with boxing, that nothing else really matters.
+Java 8 streams and UncleJim Xforms perform the same in this worst-case scenario.  So much time is taken up with boxing, that nothing else really matters.
 
 #Conclusion
 
-If you want to update primitives in place, you don't need UncleJim, or Java 8 Streams.  In fact, you might want to program in C or Go instead of JVM languages.  If you want error-free, very readable code that leverages generic collections (as Josh Bloch suggests), then there is no performance penalty for using UncleJim.  And you get the benefit of not worrying about checked exceptions.  Best of all, you can use UncleJim's transforms on the immutable Clojure collections without sacrificing performance compared to Java 8 Streams.
+If you want to update primitives in place, you don't need UncleJim, or Java 8 Streams.  In fact, you might want to program in C or Go instead of JVM languages.  If you want error-free, very readable code that leverages generic collections (as Josh Bloch suggests), then there is no performance penalty for using UncleJim.  And you get the benefit of not worrying about checked exceptions.  Best of all, you can use UncleJim's transforms on the immutable Clojure collections without sacrificing performance compared to Java 8 Streams.  You can also use Java 8 Streams (or primitive for loops) on the Clojure collections in UncleJim if you need that for some reason.

@@ -160,4 +160,4 @@ Java 8 streams and UncleJim Xforms perform the same in this worst-case scenario.
 
 #Conclusion
 
-If you want to update primitives in place, you don't need UncleJim, or Java 8 Streams.  In fact, you might want to program in C or Go instead of JVM languages.  If you want error-free, very readable code that leverages generic collections (as Josh Bloch suggests), then there is no performance penalty for using UncleJim.  And you get the benefit of not worrying about checked exceptions.  Best of all, you can use UncleJim's transforms on the immutable Clojure collections without sacrificing performance compared to Java 8 Streams.  You can also use Java 8 Streams (or primitive for loops) on the Clojure collections in UncleJim if you need that for some reason.
+If you want to update primitives in place, you don't need UncleJim, or Java 8 Streams.  In fact, you might want to program in C or Go instead of JVM languages.  If you want error-free, very readable code that leverages generic collections (as Josh Bloch suggests), then there is no performance penalty for using UncleJim.

@@ -1,6 +1,4 @@
-I measured these using [JMH](http://openjdk.java.net/projects/code-tools/jmh/) because rumor has it that it's a pretty reliable way to benchmark.  A higher score means more operations per second, which is better.
-
-My tests were performed on Oracle Java 8 u66 on 64-bit Ubuntu running on an intel E8400 with 8G of DDR3 1300 memory.  That processor is worth a whopping $25 on the open market due to it's PassMark score of 2.2k.
+I measured these using [JMH](http://openjdk.java.net/projects/code-tools/jmh/).  A higher score means more operations per second, which is better/faster.  My tests were performed on Oracle Java 8 u66 on 64-bit Ubuntu 15.04 running on an intel E8400 with 8G of DDR3 1300 memory.  That processor is worth a whopping $25 on the open market due to it's PassMark score of 2.2k.
 
 #String Performance
 

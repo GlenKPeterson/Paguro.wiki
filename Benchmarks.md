@@ -14,7 +14,7 @@ MyBenchmark.forEachLoop           thrpt   12   233.112 ±  11.267  ops/s
 MyBenchmark.forILoop              thrpt   12   229.116 ±  34.975  ops/s
 ```
 
-`intList` is an ArrayList of Strings that represent ordinal numbers: "1st", "2nd", "3rd", "4th", "5th"...
+The data for this test is in `intList` which is an ArrayList<String> that contaions ordinal numbers: "1st", "2nd", "3rd", "4th", "5th"...
 ```java
 private static final List<String> intList = new ArrayList<>(NUM_ITEMS);
 static {

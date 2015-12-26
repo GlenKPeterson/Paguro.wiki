@@ -1,8 +1,8 @@
-I measured these using [JMH](http://openjdk.java.net/projects/code-tools/jmh/).  A higher score means more operations per second, which is better/faster.  My tests were performed on Oracle Java 8 u66 on 64-bit Ubuntu 15.04 running on an intel E8400 with 8G of DDR3 1300 memory.  That processor is worth a whopping $25 on the open market due to it's PassMark score of 2.2k.
+Measured with [JMH](http://openjdk.java.net/projects/code-tools/jmh/).  A higher score means more operations per second, which is better/faster.  Tests were performed on Oracle Java 8 u66 on 64-bit Ubuntu 15.04 running on an Intel E8400 with 8G of DDR3 1300 memory.  That processor is worth a whopping $25 on the open market due to it's PassMark score of 2.2k.
 
 #String Performance
 
-This is UncleJim's wheel house because Strings are immutable objects.  For-loops, UncleJim xform()s, and Java 8 streams have essentially the same performance characteristics.
+This is UncleJim's wheel-house because Strings are immutable objects.  For-loops, UncleJim xform()s, and Java 8 streams have essentially the same performance characteristics.
 
 ```
 $java -jar target/benchmarks.jar MyBenchmark -f 3 -i 4 -wi 1
@@ -90,8 +90,8 @@ Here we build the test data.  There are two sets of data.  `ints` is a primitive
 
 Here's the winner:
 
+###forILoopPrimitive: 3,600 ops/sec
 ```java
-// Score: 3,600 ops/sec forILoopPrimitive
 int m = Integer.MIN_VALUE;
 for (int i = 0; i < NUM_ITEMS; i++) {
     int item = ints[i];
@@ -101,8 +101,8 @@ for (int i = 0; i < NUM_ITEMS; i++) {
 
 This is the oldest kind of Java, iterating through an array of primitives just like a C programmer would in 1972.  It mutates in place and directly accesses memory locations.  This is probably the closest to how the hardware actually works.  But I think most of the speed comes from only updating the variable `m` very rarely.  The "Store" operation must be expensive.  If you've done a lot of Java web apps, you probably don't use primitives or arrays.  In fact, if most people wrote code like this, we would all still be using C because it's several times faster than the fastest Java.
 
+###forEachLoopPrimitive: 3,400 ops/sec 
 ```java
-// Score: 3,400 ops/sec forEachLoopPrimitive
 int m = Integer.MIN_VALUE;
 for (int item : ints) {
     if (item > m) m = item;
@@ -111,16 +111,16 @@ for (int item : ints) {
 
 The new forEach loop isn't quite as fast with primitive arrays.  It's fast for collections though (see the String tests above).  Practically the same code and same speed as the previous.
 
+###streamPrimitive: 1,930 ops/sec
 ```java
-// Score: 1,930 ops/sec streamPrimitive
 Arrays.stream(ints)
       .reduce(Integer.MIN_VALUE, Math::max);
 ```
 
 Java 8 provides 43 different functional interfaces to account for void returns and primitives and this is where it pays off.  Personally, I find UncleJim's 3 generic interfaces easier to understand.  If I really needed speed for arithmetic operations, I'd code it 1972-style.  But you gotta hand it to the Java 8 guys here - this is really fast for functional programming.
 
+###xformLambda: 715 ops/sec
 ```java
-// Score: 715 ops/sec xformLambda
 xform(intObjs)
         .foldLeft(Integer.valueOf(Integer.MIN_VALUE), (a, b) -> a > b ? a : b);
 ```
@@ -131,30 +131,29 @@ Don't run away screaming just yet.  Yes, for something better done in C, UncleJi
 
 There are hundreds of thousands of lines of Java code at my current job, and none of them do this.  We don't even use arrays because we heed Josh Bloch's advice and prefer generic collections.  If we need a max or min on our business data, we do it in a native SQL database query - not in Java at all.
 
+###streamLambda: 688 ops/sec
 ```java
-// Score: 688 ops/sec
-streamLambda
 intObjs.stream()
       .reduce(Integer.MIN_VALUE, (a, b) -> a > b ? a : b);
 ```
 
 When we do the exact same thing in Java 8 streams, with Integer objects in a list and updating the "max" value on each iteration, it's basically the same speed as UncleJim.
 
+###xformMathMax: 234 ops/sec
 ```java
-// Score: 234 ops/sec xformMathMax
 xform(intObjs)
         .foldLeft(Integer.valueOf(Integer.MIN_VALUE), Math::max);
 ```
 
 Ouch - boxing hurts!  The problem here is that both the previous maximum Integer and the current Integer being tested need to be converted to primitive `int`s before being passed to `Math.max(int a, int b)`.  That function then returns another primitive `int` which needs to be converted back to an Integer for the next round.  Ouch!  Don't do this!  It's as slow as the String operations, which defeats the point of using primitives altogether.
 
+###streamMathMax: 231 ops/sec
 ```java
-// Score: 231 ops/sec streamMathMax
 intObjs.stream()
        .reduce(Integer.MIN_VALUE, Math::max);
 ```
 
-Java 8 streams and UncleJim Xforms perform the same in this worst-case scenario.  So much time is taken up with boxing, that nothing else really matters.
+Java 8 streams and UncleJim Xforms perform the same in this worst-case scenario.  I think that so much time is taken up with boxing, that nothing else really matters.
 
 #Conclusion
 

@@ -1,4 +1,4 @@
-# Loops vs. Functional Transformations
+# Looping vs. Functional Transformations
 
 Looping code is vulnerable to errors:
 

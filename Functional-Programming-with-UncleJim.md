@@ -1,6 +1,6 @@
 What do you think about when you write code?  Are you thinking, "First I'm going to make this whiz, then make it bang!"  Or are you thinking, "Well, to make a whiz, I first need a Whiz class, which then needs a private constructor, a public static factory method, and then some fields to hold the whiz state, followed by some accessor methods...  Wait, why was I defining Whiz?"
 
-Writing rigid data definitions before solidifying how that data will be processed is a distraction.  Almost every project I work on involves some degree of experimentation or prototyping.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
+Almost every project I work on involves some degree of experimentation or prototyping.  Both the data structures and the functions change during this process.  Often I show some prototypes to the business and together we change our goals for the project.  Rigid data definitions are not helpful at this point.
 
 # Types / Objects / Data Definitions
 Many people conflate objects with mutability.  That happens sometimes, but I like to avoid it whenever practical.
@@ -11,24 +11,31 @@ I love Types because they
 * make refactoring practical with large code bases (and easier with small ones)
 * check parameter and return types more easily/effectively than writing tests.
 
-Dynamic languages let you jump right to functions.  Some are better at letting you name data structures than others.  Typically in Java, you generally have to make your classes before writing any functions.  What if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types later?
+Dynamic languages let you jump right to functions.  Some are better at letting you name data structures than others.  Typically in Java, you have to make your classes before writing any functions.  But what if you could define your functions first, make your project whiz and bang, then easily add compiler-verified descriptive names for your data types later?
 
 # Clojure
-In February 2014 I presented a comparison of refactoring in Java, Scala, and Clojure at DevNexus.  When I started working on that talk, I was a particular fan of Scala.  As the talk progressed, I realized two things about Clojure:
+Lessons learned from Clojure (vs. Java and Scala):
 
-* Immutability prevents as many errors and helps make your code readable as much as type safety does.
+* Immutability prevents as many errors as type safety does.  It can also simplify your code, making it more readable.
 * Writing functions before formalizing (defining/naming) data structures is a huge win.
-
-I've since added two more:
-
 * Functional Programming focuses you on choosing the right collections and avoids the distractions of looping.
 * Pure functions (referentially transparent / lacking side-effects) are much easier to test (and reason about).
 
 # Loops vs. Functional Transformations
 
-Looping code is vulnerable to "off-by-one" boundary overflow/underflow, improper initialization, accidental exit, infinite loops, forgetting to update a counter, updating the wrong counter... Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data.
+Looping code is vulnerable to errors:
 
-With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.
+* "off-by-one" boundary overflow/underflow
+* improper initialization
+* accidental exit
+* infinite loops
+* forgetting to update a counter
+* updating the wrong counter
+* etc....
+
+Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - which adds more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data.
+
+With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right underneath correctness.
 
 # UncleJim
 

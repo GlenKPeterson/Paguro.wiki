@@ -24,7 +24,7 @@ This is incredible advice that has served me well over the years.  But I think t
 
 # Asymptotic Complexity
 
-Also known as "Big 'O' Notation" provides a rough notation to describe how different algorithms scale.  This is a sea change from how people think about speed today.  The web is plastered with statements like, "I made a 10% performance improvement", or "It runs 3 times faster."  But these are small beans - only useful when the design is ideal, and you are using the right algorithm.  Because, making a process that takes a million years 3x faster, still leaves you with a process that's totally worthless.  Asymptotic complexity is about orders of magnitude at scale.  It's about the curve of y = x^2 vs. y = x vs. y = log x.  Type some of these into Google and you'll see the difference right away.
+Also known as "Big 'O' Notation" provides a rough notation to describe how different algorithms scale.  This is a sea change from how people think about speed today.  The web is plastered with statements like, "I made a 10% performance improvement", or "It runs 3 times faster."  But these are small beans - only useful when the design is ideal, and you are using the right algorithm.  Because, making a process that takes a million years 3x faster, still leaves you with a process that's totally worthless.  Asymptotic complexity is about orders of magnitude at scale.  It's about the curve of [y = x^2 vs. y = x vs. y = log x](https://www.google.com/#safe=off&q=y+%3D+x%5E2%2C+y+%3D+x%2C+y+%3D+log+x).  Type some of these into Google and you'll see the difference right away.
 
 # Choosing the Right Collection
 

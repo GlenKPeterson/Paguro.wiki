@@ -23,9 +23,9 @@ Lessons learned from Clojure (vs. Java and Scala):
 
 # Loops vs. Functional Transformations
 
-This deserves its own section: [Loops vs. Functional Transformations](Loops-vs.-Functional-Transformations)
+This deserves its own section: [Looping vs. Functional Transformations](Looping-vs.-Functional-Transformations)
 
-In short, with functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right below developing a correct solution.
+Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I want to be thinking “What data structure would have the best performance characteristics for that transformation?”  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right below developing a correct solution.
 
 # UncleJim
 

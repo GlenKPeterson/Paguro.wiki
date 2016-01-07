@@ -10,9 +10,9 @@ Looping code is vulnerable to errors:
 * updating the wrong counter
 * etc....
 
-Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - which adds more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data.
+Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - which adds more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data in a collection (or array).
 
-With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right underneath correctness.
+With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right below correctness.
 
 # Assembly
 In Michael Abrash's book, "Zen of Assembly" he says:
@@ -24,13 +24,13 @@ This is incredible advice that has served me well over the years.  But I think t
 
 # Asymptotic Complexity
 
-Also known as "Big 'O' Notation" provides a rough notation to describe how different algorithms scale.  This is a sea change from how people think about speed today.  The web is plastered with statements like, "I made a 10% performance improvement", or "It runs 3 times faster."  But these are small beans - only useful when the design is ideal, and you are using the right algorithm.  Because, making a process that takes a million years 3x faster, still leaves you with a process that's totally worthless.  Asymptotic complexity is about orders of magnitude at scale.  It's about the curve of y = x^2 vs. y = x vs. y = log x.
+Also known as "Big 'O' Notation" provides a rough notation to describe how different algorithms scale.  This is a sea change from how people think about speed today.  The web is plastered with statements like, "I made a 10% performance improvement", or "It runs 3 times faster."  But these are small beans - only useful when the design is ideal, and you are using the right algorithm.  Because, making a process that takes a million years 3x faster, still leaves you with a process that's totally worthless.  Asymptotic complexity is about orders of magnitude at scale.  It's about the curve of y = x^2 vs. y = x vs. y = log x.  Type some of these into Google and you'll see the difference right away.
 
 # Choosing the Right Collection
 
-In a recent study, it was found that the most common collection on GitHub was List<String>.  That's really sad when you think about it.  It suggests that 1. People aren't using Maps and Sets as much as they might and 2. people aren't modeling data, instead passing Strings around and hoping for the best.  We aren't going to talk any more about #2.
+In a recent study, it was found that the most common collection on GitHub was List<String>.  That's really sad when you think about it.  It suggests that 1. People aren't using Maps and Sets as much as they might and 2. people are passing Strings around instead of modeling data.  But #2 is a topic for a separate article.
 
-It's sad because choosing the right collection has more to do with performance than any amount of tweaking loop-oriented thinking ever will.  Georges I. Gurdjieff's thoughts on spirituality apply equally well to looping in programming:
+It's sad because choosing the right collection has more to do with performance than any amount of loop-oriented thinking.  Georges I. Gurdjieff's thoughts on spirituality apply equally well to looping in programming:
 
 > You are in Prison.  If you are to get out of prison, the first thing you must do is realize that you are in prison.  If you think you're free, you can't escape.
 
@@ -40,7 +40,7 @@ It's sad because choosing the right collection has more to do with performance t
 * HashSet/HashMap: O(1) (or similar) for contains()
 * TreeSet/TreeMap: O(log n) for contains()
 
-If you're looping through a collection, that's O(x).  If you loop within a loop, that's O(x^2).  Consider the case of the java.util.List.containsAll(Collection c).  This method probably shouldn't be there because a List is not suitable for the contains() operation.  The naive implementation would be:
+If you're looping through a collection or an array, that's O(x).  If you loop within a loop, that's O(x^2).  Consider the case of the java.util.List.containsAll(Collection c).  This method probably shouldn't be there because a List is not suitable for the contains() operation.  The naive implementation would be:
 
 ```java
 boolean containsAll(List<T> as, List<B> bs)
@@ -74,11 +74,11 @@ boolean containsAll(List<T> as, List<B> bs)
 }
 ```
 
-Not only is that half the code, but it's O(n).  How much of an improvement is that?  Well, if the two lists have 1000 items each, it's roughly a 1000 times improvement, because however long this improved algorithm takes, the naive one takes roughly the square of that amount of time.  And what do you have to know to use this benefit in your code?  Only the Big O notation for the common methods on the 5 or so common collections.  Well, and you have to actually think about that when you're coding.  And how do you do that?
+Not only is that half the code, but it's O(n).  How much of an improvement is that?  Well, if the two lists have 1000 items each, it's roughly a 1000 times improvement, because however long this improved algorithm takes, the naive one takes roughly the square of that amount of time.  And what do you have to know to use this benefit in your code?  Only the Big O notation for the common methods on the 5 or so common collections.  Well, that and you have to actually think about Big O and collections when you're coding.  And how do you do that?
 
 # Functional Transformations
 
-There is a limit to how many things a human can think about at once.  If you're thinking about arrays, primitives, checked exceptions in lambdas, and all those complexities of looping, you probably aren't thinking about the Big O performance of your algorithms or leveraging collections to bring about miraculous performance improvements where your software needs it the most.  This is where simple, clean functional transofmations can radically speed up your code, even as they make it simpler to read and understand.
+There is a limit to how many things a human can think about at once.  If you're thinking about arrays, primitives, checked exceptions in lambdas, and all those complexities of looping, you probably aren't thinking about the Big O performance of your algorithms or leveraging collections to bring about miraculous performance improvements where your software needs it the most.  This is where simple, clean functional transformations can radically speed up your code, even as they make it simpler to read and understand.
 
 Whether you use UncleJim's Transforms, or Clojure's Transducers, there is a potential for a simultaneous readability and performance revolution in most code bases.  I'm not counting the Java 8 streams because of their complexity.
 

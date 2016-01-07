@@ -23,19 +23,9 @@ Lessons learned from Clojure (vs. Java and Scala):
 
 # Loops vs. Functional Transformations
 
-Looping code is vulnerable to errors:
+This deserves its own section: [Loops vs. Functional Transformations](Loops-vs.-Functional-Transformations)
 
-* "off-by-one" boundary overflow/underflow
-* improper initialization
-* accidental exit
-* infinite loops
-* forgetting to update a counter
-* updating the wrong counter
-* etc....
-
-Loops generally require setting up accumulators, then running a gamut of `if`, `break`, `continue`, and `return` statements, like some kind of mad obstacle race that involves as many state changes as possible.  Different kinds of collections require different looping constructs - which adds more complexity.  None of that has anything to do with why the loop was created in the first place which is to transform the underlying data.
-
-With functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right underneath correctness.
+In short, with functional transformations, all those concerns disappear.  Instead of thinking, “Oh, I need to process that stuff, I'll add an inner loop!” I'm thinking “What data structure would have the best performance characteristics for that transformation?”  And really, that's the point of this entire article.  I can only think about a limited number of things at once.  Each unnecessary concern takes precious thought power away from a more important one.  Choosing data structures for their performance characteristics is my #2 priority, right below developing a correct solution.
 
 # UncleJim
 

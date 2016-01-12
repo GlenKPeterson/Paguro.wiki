@@ -80,7 +80,7 @@ Not only is that half the code, but it's O(n).  How much of an improvement is th
 
 There is a limit to how many things a human can think about at once.  If you're thinking about arrays, primitives, checked exceptions in lambdas, and all those complexities of looping, you probably aren't thinking about the Big O performance of your algorithms or leveraging collections to bring about miraculous performance improvements where your software needs it the most.  This is where simple, clean functional transformations can radically speed up your code, even as they make it simpler to read and understand.
 
-Whether you use UncleJim's Transforms, or Clojure's Transducers, there is a potential for a simultaneous readability and performance revolution in most code bases.  Java 8 streams can do this as well for the price of a little more complexity.
+Whether you use UncleJim's Transforms, or Clojure's Transducers, there is a potential for a simultaneous readability and performance revolution in most code bases.  Java 8 streams can do this as well for the price of a little more complexity (see: [UncleJim vs. Java 8 Streams](https://github.com/GlenKPeterson/UncleJim/wiki/Comparison-with-Streams-and-Lambdas-in-JDK8)).
 
 There are timings on the web that show that a for-loop iterates an array three times faster than Java 8's forEach.  But as we just learned, 3x is nothing.  3x is the wrong way of talking about performance.  If you put 100 items in your 3x O(n^2) algorithm it takes the speed from 10,000 down to 3,000 operations.  But going from n^2 to n brings it down to 100 operations.  You keep your 3x, I'll take the Big O difference.
 

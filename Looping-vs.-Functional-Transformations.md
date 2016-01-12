@@ -28,7 +28,7 @@ Also known as "Big 'O' Notation" provides a rough notation to describe how diffe
 
 # Choosing the Right Collection
 
-In a recent study, it was found that the most common collection on GitHub was List<String>.  That's really sad when you think about it.  It suggests that 1. People aren't using Maps and Sets as much as they might and 2. people are passing Strings around instead of modeling data.  But #2 is a topic for a separate article.
+In a recent study, it was found that the most common collection on GitHub was `List<String>`.  That's really sad when you think about it.  It suggests that 1. People aren't using Maps and Sets as much as they might and 2. people are passing Strings around instead of modeling data.  But #2 is a topic for a separate article.
 
 It's sad because choosing the right collection has more to do with performance than any amount of loop-oriented thinking.  Georges I. Gurdjieff's thoughts on spirituality apply equally well to looping in programming:
 

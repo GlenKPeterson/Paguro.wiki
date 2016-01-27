@@ -72,7 +72,9 @@ boolean containsAll(Collection<?> c) {
 }
 ```
 
-Not only is that half the code, but it's O(n).  How much of an improvement is that?  Well, if the two lists have 1000 items each, it's roughly a 1000 times improvement, because however long this improved algorithm takes, the naive one takes roughly the square of that amount of time.  And what do you have to know to use this benefit in your code?  Only the Big O notation for the common methods on the 5 or so common collections.  Well, that and you have to actually think about Big O and collections when you're coding.  And how do you do that?
+Not only is this a huge reduction in code, but it's O(n).  How much of an improvement is that?  Well, if the two lists have 1000 items each, it's roughly a 1000 times improvement, because however long this improved algorithm takes, the naive one takes roughly the square of that amount of time.
+
+What do you have to know to use this benefit in your code?  Only the Big O notation for the common methods on the 5 or so common collections.  Well, that and you have to actually think about Big O and collections when you're coding.  How do you do that?
 
 # Functional Transformations
 

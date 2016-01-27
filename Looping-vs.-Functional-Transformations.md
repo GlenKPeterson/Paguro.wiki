@@ -43,19 +43,23 @@ It's sad because choosing the right collection has more to do with performance t
 If you're looping through a collection or an array, that's O(x).  If you loop within a loop, that's O(x^2).  Consider the case of the java.util.List.containsAll(Collection c).  This method probably shouldn't be there because a List is not suitable for the contains() operation.  The naive implementation would be:
 
 ```java
-boolean containsAll(List<T> as, List<B> bs)
-    for (T a : as) {
+boolean containsAll(Collection<?> as) {
+    // Iterate through each item that must be contained.
+    for (Object a : as) {
+        // Check to see if we contain it.
         boolean containsItem = false;
-        for (T b : bs) {
-            if (a.equals(b) {
+        for (E b : this) {
+            if (Objects.equals(a, b)) {
                 containsItem = true;
-                break;
+                break; // out of the inner loop
             }
         }
+        // If any item was not found, then we don't contain all.
         if (!containsItem) {
             return false;
         }
     }
+    // All items were found.
     return true;
 }
 ```
@@ -63,14 +67,8 @@ boolean containsAll(List<T> as, List<B> bs)
 But as stated before, that's O(n^2).  But what if we did this instead:
 
 ```java
-boolean containsAll(List<T> as, List<B> bs)
-    Set<T> cs = new HashSet(as);
-    for (T b : bs) {
-        if (!cs.contains(b) {
-            return false;
-        }
-    }
-    return true;
+boolean containsAll(Collection<?> c) {
+    return new HashSet<>(this).containsAll(c);
 }
 ```
 

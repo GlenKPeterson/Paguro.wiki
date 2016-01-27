@@ -1,6 +1,6 @@
 #Transforming Existing Collections
 
-The most efficient way to transform existing collections is to wrap them with
+The most efficient way to transform legacy Java collections is to wrap them with
 ```java
 xform(someCollection)
 ```
@@ -9,7 +9,7 @@ This makes a lightweight transformation builder using the original mutable colle
 
 #Don't use Iterators
 
-Use Itera***bles*** to your heart's content, but avoid using Itera***tors*** (and ListIterators) directly unless you are developing your own collections or transformation API.  Itera*tors* are single-shot, mutable, and not at all concurrency friendly.  UncleJim has to support Iterators for backward compatibility with existing Java collections, so there was no way to get rid of them.  UncleJim relies on them internally for speed.
+Use Itera***bles*** to your heart's content, but avoid using Itera***tors*** (and ListIterators) directly unless you are developing your own collections or transformation API.  Itera*tors* are single-shot, mutable, and not at all concurrency friendly.  UncleJim has to support Iterators for backward compatibility with existing Java collections, so there was no way to get rid of them.  UncleJim also relies on them internally for speed.
 
 UncleJim tried two alternatives.  One was based on the Clojure idea of a sequence: immutable, lazy, and cached.  The signature looked something like this:
 

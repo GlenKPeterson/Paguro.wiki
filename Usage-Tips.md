@@ -1,6 +1,6 @@
 #Transforming Existing Collections
 
-The most efficient way to transform legacy Java collections is to wrap them with
+The most efficient way to build an UncleJim transform from a Java.util collection is to wrap it with
 ```java
 xform(someCollection)
 ```

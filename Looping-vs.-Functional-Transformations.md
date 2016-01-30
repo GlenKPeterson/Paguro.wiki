@@ -68,7 +68,7 @@ But as stated before, that's O(n^2).  But what if we did this instead:
 
 ```java
 boolean containsAll(Collection<?> c) {
-    return new HashSet<>(this).containsAll(c);
+    return this.toMutableSet().containsAll(c);
 }
 ```
 

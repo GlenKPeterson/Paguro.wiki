@@ -19,7 +19,7 @@ Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading di
 100000: 7.7x faster
 ```
 
-The numbers show that UncleJim's Vector from Clojure is faster and it scales better than PCollections Vector.    The performance gap increases by a logarithmic factor of a base near 4, which I think is a little less than, but similar to with what was predicted in the Big O analysis above.
+The numbers show that UncleJim's Vector from Clojure is faster and it scales better than PCollections Vector.    The performance gap increases by a logarithmic factor of a base near 4, which is kinda in the ballpark of with what was predicted in the Big O analysis above.
 
 ## Data
 I built the vector from Strings using the [`ordinal(int n)`](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/FunctionUtils.java#L194) function which takes a little time to produce, but I don't think this makes much difference.

@@ -1,3 +1,17 @@
+Benchmarks from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled comparing (currently) just the immutable vector (non-linked list) in UncleJim vs. PCollections.  I hope to test other collections later.  I used powers of 10 for the sizes of the test vectors because both collections are based on different powers of 2, so this seemed a good combination of fair and familiar to see how they scale.
+
+### Building a vector in UncleJim is faster than building one in PCollections:
+```
+10 items: 1.4x faster
+100: 2.8x faster
+1000: 4.4x faster
+10000: 5.9x faster
+100000: 7.7x faster
+```
+
+The numbers show that UncleJim's collections from Clojure are faster and they scales better.  The difference is significant, but not radical.  I built the vector from Strings using the [`ordinal(int n)`](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/FunctionUtils.java#L194) function which takes a little time to produce.  If something was produced quicker, I'd expect the differences to be a little more pronounced.  Building the collection and then accessing the items by index or iterating took maybe 25% longer than just building the collection alone, and fell out in basically the same proportions as above, so no sense reiterating that.
+
+## Data
 ```
 java -jar target/benchmarks.jar -wi 5 -i 7
 Benchmark                              Mode  Cnt        Score       Error  Units
@@ -32,4 +46,62 @@ MyBenchmark.IterateTreePVector1000    thrpt   70     6130.033 ±     9.909  ops/
 MyBenchmark.IterateTreePVector10000   thrpt   70      400.318 ±     1.514  ops/s
 MyBenchmark.IterateTreePVector100000  thrpt   70       29.464 ±     0.047  ops/s
 ```
-This is a work in progress.
+
+##Tests:
+```java
+public ImList<String> buildImList(ImList<String> empty, int maxIdx) {
+    for (int i = 0; i < maxIdx; i++) {
+        empty = empty.append(ordinal(i));
+    }
+    return empty;
+}
+
+public PVector<String> buildPVector(PVector<String> empty, int maxIdx) {
+    for (int i = 0; i < maxIdx; i++) {
+        empty = empty.plus(ordinal(i));
+    }
+    return empty;
+}
+
+public String iterateList(List<String> list) {
+    String last = null;
+    for (String item : list) {
+        last = item;
+    }
+    return last;
+}
+
+public String accessList(List<String> list) {
+    String last = null;
+    for (int i = list.size() - 1; i >= 0; i--) {
+        last = list.get(i);
+    }
+    return last;
+}
+
+@Benchmark public void buildImList10() {
+    ImList<String> vec = buildImList(PersistentVector.empty(), 10);
+    String last = vec.get(9);
+    assert("9th".equals(last));
+}
+
+@Benchmark public void buildTreePVector10() {
+    PVector<String> vec = buildPVector(TreePVector.empty(), 10);
+    String last = vec.get(9);
+    assert("9th".equals(last));
+}
+
+@Benchmark public void IterateImList10() {
+    ImList<String> vec = buildImList(PersistentVector.empty(), 10);
+    String last = iterateList(vec);
+    assert("9th".equals(last));
+}
+
+@Benchmark public void AccessImList10() {
+    ImList<String> vec = buildImList(PersistentVector.empty(), 10);
+    String last = accessList(vec);
+    assert("9th".equals(last));
+}
+
+// And so on using lots of cut and pasted code for 100, 1000, 10000, etc.
+```

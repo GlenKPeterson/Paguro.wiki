@@ -24,7 +24,7 @@ The numbers show that UncleJim's Vector from Clojure is faster and it scales bet
 ## Data
 I built the vector from Strings using the [`ordinal(int n)`](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/FunctionUtils.java#L194) function which takes a little time to produce, but I don't think this makes much difference.
 
-For all cases, building the collection took about 3x longer than accessing it, so I'll have to redo the access tests later after moving the build process to an initialization step.
+I ran some access tests on these vectors, but I didn't separate the build step so I'm going to redo that before I post it.  But for all cases, iterator or access by index, building the collection took about 3x longer than accessing the data in it once it was built.
 ```
 java -jar target/benchmarks.jar -wi 5 -i 7
 Benchmark                              Mode  Cnt        Score       Error  Units

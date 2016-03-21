@@ -71,6 +71,6 @@ public PVector<String> buildPVector(PVector<String> empty, int maxIdx) {
 ```
 
 #Further Thoughts
-The Clojure collections also walk the sibling nodes in the internal data trees of these structures to provide iterators, which I thought might be an advantage.  PCollections starts from the top of the tree doing an index lookup for each item, then increments the index and goes back to the top to look up the next (at least for the list implementation).
+The Clojure collections also walk the sibling nodes in the internal data trees of these structures to provide iterators.  PCollections starts from the top of the tree doing an index lookup for each item, then increments the index and goes back to the top to look up the next (at least for the list implementation).  This may give Clojure's vector some advantage when iterating.  I look forward to testing that theory.
 
 Clojure's (and Java's) sorted/tree map/set implementations are O(log<sub>2</sub> *n*), so PCollections is likely about as fast for those two collections.  If someone does performance testing to verify these theories, please let me know so I can link to it here.  I plan to come back to this with more tests and data later...

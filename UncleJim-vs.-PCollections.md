@@ -119,6 +119,7 @@ public String accessList(List<String> list) {
 // And so on using lots of cut and pasted code for 100, 1000, 10000, etc.
 ```
 
+#Further Thoughts
 The Clojure collections also walk the sibling nodes in the internal data trees of these structures to provide iterators, which is pretty cool performance-wise.
 PCollections starts from the top of the tree doing an index lookup for each item, then increments the index and goes back to the top to look up the next (at least for the list implementation).  It takes so much time to build a collection, that this kind of hid these differences.  Obviously there is work to be done in this performance testing.
 

@@ -8,7 +8,7 @@ This graph shows how many operations each lookup requires (on the y-axis) for a 
 Daniel Spiewak explains all the ramifications of this better than I ever could: https://www.youtube.com/watch?v=pNhBQJN44YQ
 
 #Benchmarks
-Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled.  So far this compares just the immutable vector (non-linked list) in UncleJim vs. PCollections.  I used powers of 10 for the sizes of the test vectors because both collections are based on different powers of 2, so this 10^n seemed a good combination of fair and familiar for scaling tests.
+Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled.  So far this compares just the immutable vector (non-linked list) in UncleJim vs. PCollections.  Both vector implementations are based on different powers of 2.  I used powers of 10 for the vector sizes because I thought they would be unlikely to correspond to any particularly good or bad performance points in either Vector implementation.
 
 ### Building a vector in UncleJim is faster than building one in PCollections:
 ```

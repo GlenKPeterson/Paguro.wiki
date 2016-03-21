@@ -1,6 +1,6 @@
 [PCollections](http://pcollections.org/) competes only with UncleJim's first bullet point: immutable collections, so I'm only going to talk about that in this document.
 
-Clojure's vector (list) and hashMap/hashSet have O(log<sub>32</sub> *n*) performance, which theoretically scales better than the O(log<sub>2</sub> *n*) binary tree structures it looks like PCollections uses.
+Clojure's vector (list) and hashMap/hashSet have O(log<sub>32</sub> *n*) performance, which scales better than the O(log<sub>2</sub> *n*) binary tree structures PCollections uses for its vector.
 
 ![Graph of Log base 32 (red) vs. Log base 2 (blue)](https://github.com/GlenKPeterson/UncleJim/blob/master/logBase2VsLogBase32.png)
 

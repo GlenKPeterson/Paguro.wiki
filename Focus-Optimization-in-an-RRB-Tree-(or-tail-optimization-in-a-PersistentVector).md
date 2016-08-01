@@ -17,43 +17,42 @@ Here we compare:
  - A Hybrid approach which doubles the length of the focus (as explained above)
  - Hickey's MutableVector tail/focus which allocates a 32-length focus once and never copies.
 
-In the following table:
- - **FS** means Focus Size
- - **Tail Impl.**: Persistent: how the tail works in Rich Hickey's PersistentVector.  Hybrid: what this post describes.  Mutable: how the tail works in Rich Hickey's TransientVector.
- - **Alloc** arrays are created big enough for this many cumulative total objects.  This does *not* count allocation of the numFocusElements counter.
- - **Copy** this many cumulative objects are copied from one array to another.  For the Synchronized version (below) there would be one additional object to copy (the object to synchronize on).
+| Focus Size | Allocations | Copies | Allocations | Copies | Allocations | Copies |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| | **Persistent** | | **Hybrid** | | **Mutable** | |
+| 1 | 1 | 0 | 1 | 0 | 32 | 0 |
+| 2 | 2 | 1 | 2 | 1 | 0 | 0 |
+| 3 | 3 | 2 | 4 | 2 | 0 | 0 |
+| 4 | 4 | 3 | 0 | 0 | 0 | 0 |
+| **Cumulative** | **10** | **6** | **7** | **3** | **32** | **0** |
+|  |  |  |  |  |  |  |
+| 5 | 5 | 4 | 8 | 4 | 0 | 0 |
+| 6 | 6 | 5 | 0 | 0 | 0 | 0 |
+| 7 | 7 | 6 | 0 | 0 | 0 | 0 |
+| 8 | 8 | 7 | 0 | 0 | 0 | 0 |
+| **Cumulative** | **36** | **28** | **15** | **7** | **32** | **0** |
+|  |  |  |  |  |  |  |
+| 9 | 9 | 8 | 16 | 8 | 0 | 0 |
+| 10 | 10 | 9 | 0 | 0 | 0 | 0 |
+| 11 | 11 | 10 | 0 | 0 | 0 | 0 |
+| 12 | 12 | 11 | 0 | 0 | 0 | 0 |
+| 13 | 13 | 12 | 0 | 0 | 0 | 0 |
+| 14 | 14 | 13 | 0 | 0 | 0 | 0 |
+| 15 | 15 | 14 | 0 | 0 | 0 | 0 |
+| 16 | 16 | 15 | 0 | 0 | 0 | 0 |
+| **Cumulative** | **136** | **120** | **31** | **15** | **32** | **0** |
+|  |  |  |  |  |  |  |
+| 17 | 17 | 16 | 32 | 16 | 0 | 0 |
+| 18 | 18 | 17 | 0 | 0 | 0 | 0 |
+| ... | ... | ... | ... | ... | ... | ... |
+| **Cumulative** | **392** | **376** | **63** | **31** | **32** | **0** |
 
-| FS | Tail Impl. | Alloc | Copy |
-| ---: | -------- | ----: | ---: |
-|  1 | Persistent |     1 |    0 |
-|  1 | Hybrid     |     1 |    0 |
-|  1 | Mutable    |    32 |    0 |
-|   |   |   |  |
-|  2 | Persistent |     3 |    1 |
-|  2 | Hybrid     |     3 |    2 |
-|   |   |   |  |
-|  3 | Persistent |     6 |    2 |
-|  3 | Hybrid     |     7 |    3 |
-|   |   |   |  |
-|  4 | Persistent |    10 |    6 |
-|  4 | Hybrid     |     7 |    3 |
-|   |   |   |  |
-|  8 | Persistent |    36 |   28 |
-|  8 | Hybrid     |    15 |    7 |
-|   |   |   |  |
-| 16 | Persistent |   136 |  120 |
-| 16 | Hybrid     |    31 |   15 |
-|   |   |   |  |
-| 32 | Persistent |   392 |  376 |
-| 32 | Hybrid     |    63 |   31 |
-| 32 | Mutable    |    32 |    0 |
+**Notes:**
+Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do less than 1/5 the work of the Persistent.
 
-Notes: 
-Mutable starts out far behind due to the one-time allocation.  PersistentVector starts off slightly ahead of Hybrid because it uses the length built into the array while Hybrid has to store the length separately.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do 1/5 the work of the Persistent.
+These numbers ignore the number of internal objects copied/modified for each add - usually there will be a tree pointer, a size, and some approaches have a separate tailSize or possibly a lock object (explained in the next section).  Not knowing the exact number of items or their costs, I'm left them them out of the above.
 
-We could use a regular array for the first ~4 elements and switch to the Hybrid approach later.  This requires an extra *if* statement for both building and accessing.  When adding the 5th element, we could take that as some assurance that the inserts are localized and allocate a 32-slot array and treat like the mutable one from then on.
-
-This Hybrid approach would provide near the same gains as the Mutable if inserts are usually localized to fall within the focus.  And it would work nearly as well as the PersistentVector if inserts are totally random and the data structure is large.
+We could use a regular array for the first ~4 elements and switch to the Hybrid approach later.  This requires an extra *if* statement for both building and accessing.  This Hybrid approach would provide near the same gains as the Mutable if inserts are usually localized to fall within the focus.  And it would work nearly as well as the PersistentVector if inserts are totally random and the data structure is large.
 
 TODO: Implement and time.
 

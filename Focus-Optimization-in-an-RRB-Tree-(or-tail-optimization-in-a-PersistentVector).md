@@ -2,7 +2,7 @@ Clojure's MutableVector is about 5x faster than its PersistentVector (see this [
 
 The shallow tree structure that most of the data is stored in has to be identical between Mutable and Persistent so that you can quickly yield a Persistent collection from a Mutable one.  The Mutable/builder must *not* provide a way to accidentally modify the internals of the resulting persistent collection.  So the opportunity for Mutable optimization lies almost exclusively in the tail.
 
-In an RRB Tree, the tail is called the "focus" because it optimizes inserts near whatever index the last insert/append was made to - it can move around the data structure.  Random inserts defeat this optimization when the vector becomes large (the focus stores a bigger percentage of the data in a smaller Vector).  So allocating a 32-element focus every time would be be unacceptable for random inserts.
+In an RRB Tree, the tail is called the "focus" because it optimizes inserts near whatever index the last insert/append was made to - it can move around the data structure.  Random inserts defeat this optimization when the vector becomes large (the focus stores a bigger percentage of the data in a smaller RRB-Tree).  So allocating a 32-element focus every time would be be unacceptable for random inserts.
 
 But we can reduce allocations and copies in the focus of the RRB-tree *only as that focus grows* using the following algorithm:
 - Track the number of focus elements separately from the length of the focus array: numFocusElements

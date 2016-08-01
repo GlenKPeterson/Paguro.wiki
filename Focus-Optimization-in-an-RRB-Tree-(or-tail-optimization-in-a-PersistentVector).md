@@ -17,40 +17,51 @@ Here we compare:
  - A Hybrid approach which doubles the length of the focus (as explained above)
  - Hickey's MutableVector tail/focus which allocates a 32-length focus once and never copies.
 
-Focus size = 1:
-PersistentVector: 1 allocations, 0 copies
-Hybrid: 1 allocations, 0 copies
-MutableVector: 32 allocation, 0 copies (I'll leave this out of the following because it's the same for all).
+In the following table:
+ - **FS** means Focus Size
+ - **Tail Impl.**: Persistent: how the tail works in Rich Hickey's PersistentVector.  Hybrid: what this post describes.  Mutable: how the tail works in Rich Hickey's TransientVector.
+ - **Alloc** arrays are created big enough for this many cumulative total objects
+ - **Copy** this many cumulative objects are copied from one array to another.  This includes the cost of copying the additional numFocusElements.  For the Synchronized version (below) there would be one additional object to copy (the object to synchronize on).
 
-Focus size = 2:
-PersistentVector: 3 allocations, 1 copies
-Hybrid: 3 allocations, 1 copies
+| FS | Tail Impl. | Alloc | Copy |
+| ---: | -------- | ----: | ---: |
+|  1 | Persistent |     1 |    0 |
+|  1 | Hybrid     |     1 |    1 |
+|  1 | Mutable    |    32 |    1 |
+|   |   |   |  |
+|  2 | Persistent |     3 |    1 |
+|  2 | Hybrid     |     3 |    3 |
+|  2 | Mutable    |    32 |    2 |
+|   |   |   |  |
+|  3 | Persistent |     6 |    3 |
+|  3 | Hybrid     |     7 |    6 |
+|  3 | Mutable    |    32 |    3 |
+|   |   |   |  |
+|  4 | Persistent |    10 |    6 |
+|  4 | Hybrid     |     7 |    7 |
+|  4 | Mutable    |    32 |    4 |
+|   |   |   |  |
+|  8 | Persistent |    36 |   28 |
+|  8 | Hybrid     |    15 |   15 |
+|  8 | Mutable    |    32 |    8 |
+|   |   |   |  |
+| 16 | Persistent |   136 |  120 |
+| 16 | Hybrid     |    31 |   31 |
+| 16 | Mutable    |    32 |   16 |
+|   |   |   |  |
+| 32 | Persistent |   392 |  376 |
+| 32 | Hybrid     |    63 |   63 |
+| 32 | Mutable    |    32 |   32 |
 
-Focus size = 3:
-PersistentVector: 6 allocations, 3 copies
-Hybrid: 7 allocations, 3 copies
+Notes: 
+Mutable starts out far behind due to the one-time allocation.  PersistentVector starts off slightly ahead of Hybrid because it uses the length built into the array while Hybrid has to store the length separately.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do 1/5 the work of the Persistent.
 
-Focus size = 4:
-PersistentVector: 10 allocations, 6 copies
-Hybrid: 7 allocations, 3 copies
+So this Hybrid approach would provide near the same gains as the Mutable if inserts are usually localized to fall within the tail.  And it would work nearly as well as the PersistentVector if inserts are totally random and the data structure is large.
 
-Focus size = 8:
-PersistentVector: 36 allocations, 28 copies
-Hybrid: 15 allocations, 7 copies
-
-Focus size = 16:
-PersistentVector: 136 allocations, 120 copies
-Hybrid: 31 allocations, 15 copies
-
-Focus size = 32:
-PersistentVector: 392 allocations, 376 copies
-Hybrid: 63 allocations, 31 copies
-MutableVector: still 32 allocations, 0 copies
-
-This Hybrid approach could outperform even the Mutable tail for tail sizes up to about 8 has roughly same performance as the persistent for the first 3 elements, and beats the Persistent tail after that.  TODO: Implement and time.
+TODO: Implement and time.
 
 #Synchronization
-I think we can modify the above algorithm to provide thread-safe apparent immutability in a way that approaches the speed of the Mutable one with the following changes to the above algorithm:
+I think we can modify the above "Hybrid" algorithm to provide thread-safe apparent immutability in a way that approaches the speed of the Mutable one by making the following changes:
 
 - Synchronize all access to the focus array (maybe by wrapping it in a Focus object that holds the array and numFocusElements - then synchronize on the Focus object).  Note that only access to the focus needs to be synchronized because the tree is immutable.
 - If there is an item at numFocusElements, it means that another thread has already appended into to the underlying array.  Make a copy of the focus (up to numFocusElements - 1), exit the synchronized block, and add the element to the new focus.  This is the worst case scenario, which hopefully won't come into play very often.

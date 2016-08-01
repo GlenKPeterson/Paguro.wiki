@@ -20,43 +20,40 @@ Here we compare:
 In the following table:
  - **FS** means Focus Size
  - **Tail Impl.**: Persistent: how the tail works in Rich Hickey's PersistentVector.  Hybrid: what this post describes.  Mutable: how the tail works in Rich Hickey's TransientVector.
- - **Alloc** arrays are created big enough for this many cumulative total objects
- - **Copy** this many cumulative objects are copied from one array to another.  This includes the cost of copying the additional numFocusElements.  For the Synchronized version (below) there would be one additional object to copy (the object to synchronize on).
+ - **Alloc** arrays are created big enough for this many cumulative total objects.  This does *not* count allocation of the numFocusElements counter.
+ - **Copy** this many cumulative objects are copied from one array to another.  For the Synchronized version (below) there would be one additional object to copy (the object to synchronize on).
 
 | FS | Tail Impl. | Alloc | Copy |
 | ---: | -------- | ----: | ---: |
 |  1 | Persistent |     1 |    0 |
-|  1 | Hybrid     |     1 |    1 |
-|  1 | Mutable    |    32 |    1 |
+|  1 | Hybrid     |     1 |    0 |
+|  1 | Mutable    |    32 |    0 |
 |   |   |   |  |
 |  2 | Persistent |     3 |    1 |
-|  2 | Hybrid     |     3 |    3 |
-|  2 | Mutable    |    32 |    2 |
+|  2 | Hybrid     |     3 |    2 |
 |   |   |   |  |
-|  3 | Persistent |     6 |    3 |
-|  3 | Hybrid     |     7 |    6 |
-|  3 | Mutable    |    32 |    3 |
+|  3 | Persistent |     6 |    2 |
+|  3 | Hybrid     |     7 |    3 |
 |   |   |   |  |
 |  4 | Persistent |    10 |    6 |
-|  4 | Hybrid     |     7 |    7 |
-|  4 | Mutable    |    32 |    4 |
+|  4 | Hybrid     |     7 |    3 |
 |   |   |   |  |
 |  8 | Persistent |    36 |   28 |
-|  8 | Hybrid     |    15 |   15 |
-|  8 | Mutable    |    32 |    8 |
+|  8 | Hybrid     |    15 |    7 |
 |   |   |   |  |
 | 16 | Persistent |   136 |  120 |
-| 16 | Hybrid     |    31 |   31 |
-| 16 | Mutable    |    32 |   16 |
+| 16 | Hybrid     |    31 |   15 |
 |   |   |   |  |
 | 32 | Persistent |   392 |  376 |
-| 32 | Hybrid     |    63 |   63 |
-| 32 | Mutable    |    32 |   32 |
+| 32 | Hybrid     |    63 |   31 |
+| 32 | Mutable    |    32 |    0 |
 
 Notes: 
 Mutable starts out far behind due to the one-time allocation.  PersistentVector starts off slightly ahead of Hybrid because it uses the length built into the array while Hybrid has to store the length separately.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do 1/5 the work of the Persistent.
 
-So this Hybrid approach would provide near the same gains as the Mutable if inserts are usually localized to fall within the tail.  And it would work nearly as well as the PersistentVector if inserts are totally random and the data structure is large.
+We could use a regular array for the first ~4 elements and switch to the Hybrid approach later.  This requires an extra *if* statement for both building and accessing.  When adding the 5th element, we could take that as some assurance that the inserts are localized and allocate a 32-slot array and treat like the mutable one from then on.
+
+This Hybrid approach would provide near the same gains as the Mutable if inserts are usually localized to fall within the focus.  And it would work nearly as well as the PersistentVector if inserts are totally random and the data structure is large.
 
 TODO: Implement and time.
 

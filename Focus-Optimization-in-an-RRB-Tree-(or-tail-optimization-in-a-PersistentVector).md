@@ -48,7 +48,7 @@ Here we compare theoretical number of operations assuming all operations take th
 | **Cumulative** | **392** | **376** | **63** | **31** | **32** | **0** |
 
 **Notes:**
-Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on the PersistentVector tail.  Then Mutable beats Hybrid as we near 32 items, but both do close to an order of magnitude less cumulative total work than the Persistent tail.
+Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on the PersistentVector tail.  Then Mutable beats Hybrid as we near 32 items, but both do close to an order of magnitude less cumulative work than the Persistent tail.
 
 These numbers ignore the number of internal objects copied/modified for each add - usually there will be a tree pointer and a size.  Some approaches have a separate tailSize or possibly a lock object (explained in the next section).  These numbers also also ignore the cost of pushing the full tail into the shallow tree when it has 32 items in it.
 

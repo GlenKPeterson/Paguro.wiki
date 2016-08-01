@@ -12,7 +12,7 @@ But we can reduce allocations and copies in the focus of the RRB-tree *only as t
 - If there is an item at numFocusElements, throw a ConcurrentModificationException (see Synchronization below)
 - Add the item to the existing focus array and increment numFocusElements
 
-Here we compare:
+Here we compare theoretical number of operations assuming all operations take the same amount of time:
  - Hickey's PersistentVector tail/focus which allocates a new focus and copies the old one for each append
  - A Hybrid approach which doubles the length of the focus (as explained above)
  - Hickey's MutableVector tail/focus which allocates a 32-length focus once and never copies.
@@ -48,7 +48,7 @@ Here we compare:
 | **Cumulative** | **392** | **376** | **63** | **31** | **32** | **0** |
 
 **Notes:**
-Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do less than 1/5 the work of the Persistent.
+Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on PersistentVector.  Then Mutable beats Hybrid as we near 32 items, but both do less than 1/5 the cumulative total work of the Persistent.
 
 These numbers ignore the number of internal objects copied/modified for each add - usually there will be a tree pointer, a size, and some approaches have a separate tailSize or possibly a lock object (explained in the next section).  Not knowing the exact number of items or their costs, I'm left them them out of the above.
 

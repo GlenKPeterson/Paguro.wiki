@@ -1,6 +1,6 @@
 The most significant difference between the Mutable and Persistent vector is that the mutable one allocates a 32-element tail and adds items to it without copying anything.  The persistent one allocates a new tail and copies the old into it every time the tail is appended to.  This makes Clojure's MutableVector about 5x faster than its PersistentVector (see this [Performance Test](https://github.com/GlenKPeterson/UncleJim/issues/4#issuecomment-220801534)).
 
-The shallow tree structure that most of the data is stored in has to be identical between mutable and persistent so that you can quickly make a persistent version from a mutable one.  So the opportunity for mutable optimization lies almost exclusively in the tail.
+The shallow tree structure that most of the data is stored in has to be identical between mutable and persistent so that you can quickly make a persistent version from a mutable one.  The mutable/builder must not provide a way to accidentally modify the internals of the resulting persistent collection.  So the opportunity for mutable optimization lies almost exclusively in the tail.
 
 In an RRB Tree, the tail is called the "focus" because it optimizes inserts near whatever index the last insert/append was made to - it can move around the data structure.  Random inserts defeat this optimization when the vector becomes large (the focus stores a bigger percentage of a smaller vector).  So allocating a 32-element focus every time would be be unacceptable for random inserts.
 

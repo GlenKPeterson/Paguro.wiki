@@ -1,8 +1,66 @@
-DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.
+DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.  Good test coverage is also highly recommended.  But you wouldn't be here if you didn't do that already...
 
-#Easiest Place to Start
+#Declare Data
 
-Find places where you use `Collections.unmodifiable...` and replace each with `FunctionUtils.unmod...`.  Then replace the appropriate List/Set/Map types with UnmodList/UnmodSet/UnmodMap.  UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll now get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
+The following declarations require [StaticImports](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/StaticImports.java#L36):
+```java
+static import org.organicdesign.fp.StaticImports.*
+```
+
+## Maps
+```java
+// Obsolete
+static final Map<String,String> SHORT_NAME_HASH;
+static {
+    Map<String,String> m = new HashMap<>();
+    m.put(SERVER_NAME_DEMO, "demo");
+    m.put(SERVER_NAME_UAT, "uat");
+    m.put(SERVER_NAME_INTEGRATION, "integration");
+    m.put(SERVER_NAME_DEV, "dev");
+    SHORT_NAME_HASH = Collections.unmodifiableMap(m);
+}
+
+// Preferred
+static final ImMap<String,String> SHORT_NAME_HASH =
+        map(tup(SERVER_NAME_DEMO, "demo"),
+            tup(SERVER_NAME_UAT, "uat"),
+            tup(SERVER_NAME_INTEGRATION, "integration"),
+            tup(SERVER_NAME_DEV, "dev"));
+```
+
+##Sets
+```java
+// Obsolete
+Set<String> validModes = Collections.unmodifiableSet(
+        new HashSet<>(Arrays.asList(MODE_PREADD, MODE_ADD,
+                                    MODE_PREUPDATE, MODE_UPDATE)));
+
+// Preferred
+ImSet<String> validModes = set(MODE_PREADD, MODE_ADD,
+                               MODE_PREUPDATE, MODE_UPDATE);
+```
+
+##Lists:
+```java
+// Obsolete
+List<String> timeZones =
+        Collections.unmodifiableList(Arrays.asList(
+                "Africa/Cairo",
+                "Africa/Johannesburg",
+                "America/Anchorage"));
+
+// Preferred
+ImList<String> timeZones =
+        vec("Africa/Cairo",
+            "Africa/Johannesburg",
+            "America/Anchorage");
+```
+
+Each of the above works no matter how big your lists, sets, or maps are.  They work on SortedSet and SortedMap as well.  If you try `sortedSet(...)` on something that doesn't implement Comparable, you'll have to supply a Comparator.
+
+#Eliminate Collections.unmodifiableList() (etc.)
+
+Find places where you use `Collections.unmodifiable...` and replace each with `FunctionUtils.unmod...`.  Then replace the appropriate List/Set/Map types of each of these with UnmodList/UnmodSet/UnmodMap.  UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll now get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
 
 #Transforming Existing Collections
 

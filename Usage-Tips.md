@@ -1,11 +1,36 @@
+DISCLAIMER: Use source control and have a clean build with all changes committed and pushed before trying anything new.  Not responsible if you live dangerously...
+
+#Easiest Place to Start
+
+Find places where you use `Collections.unmodifiable...` and replace each with `FunctionUtils.unmod...`.  Then replace the appropriate List/Set/Map types with UnmodList/UnmodSet/UnmodMap.  UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll now get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
+
 #Transforming Existing Collections
 
-The most efficient way to build an UncleJim transform from a Java.util collection is to wrap it with
+The most efficient way to build an UncleJim transform from a mutable Java.util collection is to wrap it with
 ```java
 xform(someCollection)
 ```
 
 This makes a lightweight transformation builder using the original mutable collection as a data source.  There are no extra layers to slow things down.
+
+#Replace Loops with Transforms
+
+This is a great way to simplify your code and prevent bugs at the same time.  For instance this
+```java
+Set<Company> activeCompanies = new HashSet<>();
+for (User u : unmodUsers) {
+    if (!u.isDeleted()) {
+        activeCompanies.add(u.getCompany());
+    }
+}
+```
+Becomes:
+```java
+ImSet<Company> activeCompanies = unmodUsers
+        .filter(u -> !u.isDeleted())
+        .map(u -> u.getCompany())
+        .toImSet();
+```
 
 #Don't use Iterators
 

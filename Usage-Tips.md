@@ -1,4 +1,4 @@
-DISCLAIMER: Use source control and have a clean build with all changes committed and pushed before trying anything new.  Not responsible if you live dangerously...
+DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.
 
 #Easiest Place to Start
 

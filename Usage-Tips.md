@@ -58,14 +58,29 @@ ImList<String> timeZones =
 
 Each of the above works no matter how big your lists, sets, or maps are.  They work on SortedSet and SortedMap as well.  If you try `sortedSet(...)` on something that doesn't implement Comparable, you'll have to supply a Comparator.
 
-#Eliminate Collections.unmodifiableList() (etc.)
+#Eliminate Collections.unmodifiable...
 
-Find places where you use `Collections.unmodifiable...` and replace each with `FunctionUtils.unmod...`.  Then replace the appropriate List/Set/Map types of each of these with UnmodList/UnmodSet/UnmodMap.  UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll now get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
+If you aren't ready to convert all your collections to Im-collections, find places where you use:
+```java
+import java.util.Collections;
+
+List uList = Collections.unmodifiableList(someList);
+```
+and replace each with
+```java
+static import org.organicdesign.fp.FunctionUtils.*
+
+UnmodList uList = unmodList(someList);
+```
+
+UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
 
 #Transforming Existing Collections
 
 The most efficient way to build an UncleJim transform from a mutable Java.util collection is to wrap it with
 ```java
+static import org.organicdesign.fp.StaticImports.*
+
 xform(someCollection)
 ```
 

@@ -90,15 +90,19 @@ ImSet<Company> activeCompanies = unmodUsers
         .toImSet();
 ```
 
-#Don't use Iterators
+#Use Itera*ble*s, Not Itera*tor*s
 
-Use Itera***bles*** because they are immutable and safe to share, even across threads.
+Itera***bles*** are good because because they are immutable and safe to share, even across threads.  Use them as much as you like.
 
-Itera*tors* (and ListIterators) are single-shot, mutable, and not at all concurrency friendly.  Don't use them directly unless you are developing your own collections or transformation API.  UncleJim has to support Iterators for compatibility with existing Java collections, so there was no way to get rid of them.  UncleJim also relies on them internally for speed.  In short, UncleJim uses Itera*tors* so you don't have to.
+Itera***tors*** are bad because they are single-shot, mutable, and not at all concurrency friendly.  Don't use them directly unless you are developing your own collections or transformation API.  UncleJim has to support Itera***tors*** for compatibility with existing Java collections and relies on them internally for speed.  In short: UncleJim uses Itera***tors*** so you don't have to.
+
+##Mnemonics:
+ - Itera***ble*** is desira***ble***.  Itera***tor*** is a devasta***tor***.
+ - I'm a***ble*** to avoid the ga***tor***.
 
 #Variable used in lambda expression should be effectively final
 
-In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  In those rare occasions, you may be tempted to try something like the following:
+In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  On those rare occasions, you may be tempted to try something like the following:
 ```java
 int counter = 0;
 Function1<Integer,String> f = i -> {
@@ -106,9 +110,20 @@ Function1<Integer,String> f = i -> {
     counter++;
     return ordinal(i);
 });
+
+counter; // 0
+
+f.apply(3); // "3rd"
+counter;    // 1
+
+f.apply(2); // "2nd"
+counter;    // 2
+
+f.apply(1); // "1st"
+counter     // 3
 ```
 
-The best work-around for this Java 8 limitation is to use java.util.concurrent.atomic.AtomicXxxxx:
+The best work-around for this Java 8 limitation is to use `java.util.concurrent.atomic.Atomic...`:
 
 ```java
 final AtomicInteger counter = new AtomicInteger(0);

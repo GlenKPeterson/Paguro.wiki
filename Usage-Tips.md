@@ -64,16 +64,22 @@ If you aren't ready to convert all your collections to Im-collections, find plac
 ```java
 import java.util.Collections;
 
-List uList = Collections.unmodifiableList(someList);
+public List foo() {
+   return Collections.unmodifiableList(someList);
+}
 ```
 and replace each with
 ```java
 static import org.organicdesign.fp.FunctionUtils.*
 
-UnmodList uList = unmodList(someList);
+public UnmodList foo() {
+   return unmodList(someList);
+}
 ```
 
-UncleJim's Unmod wrappers deprecate all mutation methods so if you try to mutate an unmodifiable collection you'll get a build warning so you can fix those errors.  This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
+UncleJim's Im... and Unmod... interfaces deprecate all mutation methods so if you try to mutate an immutable/unmodifiable collection you'll get a build warning so you can fix those errors.  This means you can change functions to return Im... or Unmod... collections and know when you compile your program whether it attempts to modify them!
+
+This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
 
 #Transforming Existing Collections
 
@@ -91,7 +97,7 @@ This makes a lightweight transformation builder using the original mutable colle
 This is a great way to simplify your code and prevent bugs at the same time.  For instance this
 ```java
 Set<Company> activeCompanies = new HashSet<>();
-for (User u : unmodUsers) {
+for (User u : someUsers) {
     if (!u.isDeleted()) {
         activeCompanies.add(u.getCompany());
     }
@@ -99,7 +105,7 @@ for (User u : unmodUsers) {
 ```
 Becomes:
 ```java
-ImSet<Company> activeCompanies = unmodUsers
+ImSet<Company> activeCompanies = xform(someUsers)
         .filter(u -> !u.isDeleted())
         .map(u -> u.getCompany())
         .toImSet();

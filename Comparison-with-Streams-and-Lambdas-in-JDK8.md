@@ -8,7 +8,7 @@ to return a new immutable collection that shares as much data as practical with 
 As immutable collections go, they have excellent performance.
 
 * The [java.util.function interfaces](https://github.com/GlenKPeterson/Paguro/tree/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java#L258) do nothing to help you with Exceptions.
- [Paguro wraps checked exceptions in unchecked ones](https://github.com/GlenKPeterson/Paguro/tree/master/src/main/java/org/organicdesign/fp/function/Function1.java#L29) for you, so that you can write
+ [Paguro wraps checked exceptions in unchecked ones](https://github.com/GlenKPeterson/Paguro/blob/master/src/main/java/org/organicdesign/fp/function/Function3.java#L28) for you, so that you can write
  anonymous functions more like you would in Scala.
 
 * For up to 2-argument functions, java.util.function has 43 different interfaces.

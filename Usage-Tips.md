@@ -1,8 +1,8 @@
 DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.  Good test coverage is also highly recommended.  But you wouldn't be here if you didn't do that already...
 
-#Declare Data
+# Declare Data
 
-The following declarations require [StaticImports](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/StaticImports.java#L36):
+The following declarations require [StaticImports](https://github.com/GlenKPeterson/Paguro/blob/master/src/main/java/org/organicdesign/fp/StaticImports.java#L36):
 ```java
 static import org.organicdesign.fp.StaticImports.*
 ```
@@ -28,7 +28,7 @@ static final ImMap<String,String> SHORT_NAME_HASH =
             tup(SERVER_NAME_DEV, "dev"));
 ```
 
-##Sets
+## Sets
 ```java
 // Obsolete
 Set<String> validModes = Collections.unmodifiableSet(
@@ -40,7 +40,7 @@ ImSet<String> validModes = set(MODE_PREADD, MODE_ADD,
                                MODE_PREUPDATE, MODE_UPDATE);
 ```
 
-##Lists:
+## Lists:
 ```java
 // Obsolete
 List<String> timeZones =
@@ -58,7 +58,7 @@ ImList<String> timeZones =
 
 Each of the above works no matter how big your lists, sets, or maps are.  They work on SortedSet and SortedMap as well.  If you try `sortedSet(...)` on something that doesn't implement Comparable, you'll have to supply a Comparator.
 
-#Eliminate Collections.unmodifiable...
+# Eliminate Collections.unmodifiable...
 
 If you aren't ready to convert all your collections to Im-collections, find places where you use:
 ```java
@@ -77,13 +77,13 @@ public UnmodList foo() {
 }
 ```
 
-UncleJim's Im... and Unmod... interfaces deprecate all mutation methods so if you try to mutate an immutable/unmodifiable collection you'll get a build warning so you can fix those errors.  This means you can change functions to return Im... or Unmod... collections and know when you compile your program whether it attempts to modify them!
+Paguro's Im... and Unmod... interfaces deprecate all mutation methods so if you try to mutate an immutable/unmodifiable collection you'll get a build warning so you can fix those errors.  This means you can change functions to return Im... or Unmod... collections and know when you compile your program whether it attempts to modify them!
 
-This also lets you use UncleJim's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
+This also lets you use Paguro's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).
 
-#Transforming Existing Collections
+# Transforming Existing Collections
 
-The most efficient way to build an UncleJim transform from a mutable Java.util collection is to wrap it with
+The most efficient way to build a Paguro transform from a mutable Java.util collection is to wrap it with
 ```java
 static import org.organicdesign.fp.StaticImports.*
 
@@ -111,19 +111,19 @@ ImSet<Company> activeCompanies = xform(someUsers)
         .toImSet();
 ```
 
-#Use Itera*ble*s, Not Itera*tor*s
+# Use Itera*ble*s, Not Itera*tor*s
 
 Itera***bles*** are good because because they are immutable and safe to share, even across threads.  Use them as much as you like.
 
-Itera***tors*** are bad because they are single-shot, mutable, and not at all concurrency friendly.  Don't use them directly unless you are developing your own collections or transformation API.  UncleJim has to support Itera***tors*** for compatibility with existing Java collections and relies on them internally for speed.  In short: UncleJim uses Itera***tors*** so you don't have to.
+Itera***tors*** are bad because they are single-shot, mutable, and not at all concurrency friendly.  Don't use them directly unless you are developing your own collections or transformation API.  Paguro has to support Itera***tors*** for compatibility with existing Java collections and relies on them internally for speed.  In short: Paguro uses Itera***tors*** so you don't have to.
 
-##Mnemonics:
+## Mnemonics:
  - Itera***ble*** is desira***ble***.  Itera***tor*** is a devasta***tor***.
  - I'm a***ble*** to avoid the ga***tor***.
 
-#Variable used in lambda expression should be effectively final
+# Variable used in lambda expression should be effectively final
 
-In general, UncleJim lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  On those rare occasions, you may be tempted to try something like the following:
+In general, Paguro lets you transform data without exposing any mutation or side effects.  But sometimes you need to mutate in place.  On those rare occasions, you may be tempted to try something like the following:
 ```java
 int counter = 0;
 Function1<Integer,String> f = i -> {
@@ -167,4 +167,4 @@ counter.get(); // 3
 
 AtomicInteger and AtomicReference are thread-safe, performant, and very well designed.  Use them when you come across this limitation.
 
-The above code example was taken from [Function1Test.testMemoize()](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/function/Function1Test.java#L266) where we needed to count how many times a function was called to prove that it was being memoized.
+The above code example was taken from [Function1Test.testMemoize()](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/function/Function1Test.java#L266) where we needed to count how many times a function was called to prove that it was being memoized.

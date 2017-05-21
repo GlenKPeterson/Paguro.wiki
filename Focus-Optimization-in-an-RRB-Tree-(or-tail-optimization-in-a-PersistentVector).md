@@ -47,7 +47,7 @@ Here we compare theoretical number of operations assuming all operations take th
 | ... | ... | ... | ... | ... | ... | ... |
 | **Cumulative** | **392** | **376** | **63** | **31** | **32** | **0** |
 
-###Notes
+### Notes
 Mutable starts out far behind due to the one-time allocation.  Around 4 to 12 items, Hybrid gains an increasing lead on the PersistentVector tail.  Then Mutable beats Hybrid as we near 32 items, but both do close to an order of magnitude less cumulative work than the Persistent tail.
 
 These numbers ignore the number of internal objects copied/modified for each add - usually there will be a tree pointer and a size.  Some approaches have a separate tailSize or possibly a lock object (explained in the next section).  These numbers also also ignore the cost of pushing the full tail into the shallow tree when it has 32 items in it.
@@ -56,7 +56,7 @@ We could use a regular array (like the Persistent) for the first ~4 elements and
 
 TODO: Implement and time.
 
-#Synchronization
+# Synchronization
 I think we can modify the above "Hybrid" algorithm to provide thread-safe apparent immutability in a way that approaches the speed of the Mutable one by making the following changes:
 
 - Synchronize all access to the focus array (maybe by wrapping it in a Focus object that holds the array and numFocusElements - then synchronize on the Focus object).  Note that only access to the focus needs to be synchronized because the tree is immutable.
@@ -64,7 +64,7 @@ I think we can modify the above "Hybrid" algorithm to provide thread-safe appare
 - If there is an item at numFocusElements, it means that another thread has already appended into to the underlying array.  Make a copy of the focus (up to numFocusElements - 1), exit the synchronized block, and add the element to the new focus.  Then return a new RRB-Tree with the new, modified Focus.  This is the worst case scenario, which hopefully won't come into play very often.
 - Removing an item from the focus or inserting an item at a random place in the focus would have to copy the focus as well.
 
-#Conclusion
+# Conclusion
 While this won't help the PersistentVector (because it only does appends and doesn't have to worry about insert locality), it can potentially speed up the RRB-Tree to the point that it eliminates the performance gap between building mutable and immutable/persistent data structures such that a Mutable version is no longer necessary.
 
 This needs an implementation and some timings to be complete, but that will take a little time.

@@ -58,32 +58,6 @@ ImList<String> timeZones =
 
 Each of the above works no matter how big your lists, sets, or maps are.  They work on SortedSet and SortedMap as well.  If you try `sortedSet(...)` on something that doesn't implement Comparable, you'll have to supply a Comparator.
 
-# ~~Eliminate Collections.unmodifiable...~~
-
-~~If you aren't ready to convert all your collections to Im-collections, find places where you use:~~
-```java
-import java.util.Collections;
-
-public List foo() {
-   return Collections.unmodifiableList(someList);
-}
-```
-~~and replace each with~~
-```java
-// On second thought, this isn't' useful.  Either declare
-// immutable collections using the abbreviated syntax as above
-// or transform them using the xform() function as below.
-static import org.organicdesign.fp.FunctionUtils.*
-
-public UnmodList foo() {
-   return unmodList(someList);
-}
-```
-
-~~Paguro's Im... and Unmod... interfaces deprecate all mutation methods so if you try to mutate an immutable/unmodifiable collection you'll get a build warning so you can fix those errors.  This means you can change functions to return Im... or Unmod... collections and know when you compile your program whether it attempts to modify them!~~
-
-~~This also lets you use Paguro's transforms on any one of these collections without bothering to wrap it with a call to `xform()` (see next point).~~
-
 # Transforming Existing Collections
 
 The most efficient way to build a Paguro transform from a mutable Java.util collection is to wrap it with

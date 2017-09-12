@@ -7,7 +7,7 @@ Clojure's vector (list) and hashMap/hashSet have O(log<sub>32</sub> *n*) perform
 This graph shows how many operations each lookup requires (on the y-axis) for a given number of items in the collection (on the x-axis).  The red line is the fast log<sub>32</sub>, the blue is the slower log<sub>2</sub>.
 Daniel Spiewak explains all the ramifications of this better than I ever could: https://www.youtube.com/watch?v=pNhBQJN44YQ
 
-#Benchmarks
+# Benchmarks
 Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled.  So far this compares just the immutable vector (non-linked list) in UncleJim vs. PCollections.  Both vector implementations are based on different powers of 2.  I used powers of 10 for the vector sizes because I thought they would be unlikely to correspond to any particularly good or bad performance points in either Vector implementation.
 
 ### Building a vector in UncleJim is faster than building one in PCollections:
@@ -39,7 +39,7 @@ MyBenchmark.buildTreePVector10000     thrpt   70      488.121 ±     1.626  ops/
 MyBenchmark.buildTreePVector100000    thrpt   70       35.501 ±     0.070  ops/s
 ```
 
-##Tests:
+## Tests:
 ```java
 public ImList<String> buildImList(ImList<String> empty, int maxIdx) {
     for (int i = 0; i < maxIdx; i++) {
@@ -70,7 +70,7 @@ public PVector<String> buildPVector(PVector<String> empty, int maxIdx) {
 // And so on using lots of cut and pasted code for 100, 1000, 10000, etc.
 ```
 
-#Further Thoughts
+# Further Thoughts
 The Clojure collections also walk the sibling nodes in the internal data trees of these structures to provide iterators.  PCollections starts from the top of the tree doing an index lookup for each item, then increments the index and goes back to the top to look up the next (at least for the list implementation).  This may give Clojure's vector some advantage when iterating.  I look forward to testing that theory.
 
 Clojure's (and Java's) sorted/tree map/set implementations are O(log<sub>2</sub> *n*), so PCollections is likely about as fast for those two collections.  If someone does performance testing to verify these theories, please let me know so I can link to it here.  I plan to come back to this with more tests and data later...

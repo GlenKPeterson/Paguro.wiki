@@ -1,16 +1,18 @@
-[PCollections](http://pcollections.org/) competes only with UncleJim's first bullet point: immutable collections, so I'm only going to talk about that in this document.
+Note: UncleJim is now called Paguro.
 
-Clojure's vector (list) and hashMap/hashSet have O(log<sub>32</sub> *n*) performance, which scales better than the O(log<sub>2</sub> *n*) binary tree structures PCollections uses for its vector.
+[PCollections](http://pcollections.org/) competes only with Paguro's first bullet point: immutable collections, so I'm only going to talk about that in this document.
 
-![Graph of Log base 32 (red) vs. Log base 2 (blue)](https://github.com/GlenKPeterson/UncleJim/blob/master/logBase2VsLogBase32.png)
+The PCollections vector (list) is O(log *n*), just like Clojure's vector and hashMap/hashSet.  But the PCollections vector uses a binary tree which is log<sub>2</sub> *n* while Clojure's vector and hashMap/hashSet use trees with a branching factor of 2 which yields log<sub>32</sub> *n* performance.  Because of that, the Clojure collections should be about 5 times faster than the PCollections ones.
+
+![Graph of Log base 32 (red) vs. Log base 2 (blue)](https://github.com/GlenKPeterson/Paguro/blob/master/logBase2VsLogBase32.png)
 
 This graph shows how many operations each lookup requires (on the y-axis) for a given number of items in the collection (on the x-axis).  The red line is the fast log<sub>32</sub>, the blue is the slower log<sub>2</sub>.
 Daniel Spiewak explains all the ramifications of this better than I ever could: https://www.youtube.com/watch?v=pNhBQJN44YQ
 
 # Benchmarks
-Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled.  So far this compares just the immutable vector (non-linked list) in UncleJim vs. PCollections.  Both vector implementations are based on different powers of 2.  I used powers of 10 for the vector sizes because I thought they would be unlikely to correspond to any particularly good or bad performance points in either Vector implementation.
+Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading disabled.  So far this compares just the immutable vector (non-linked list) in Paguro vs. PCollections.  Both vector implementations are based on different powers of 2.  I used powers of 10 for the vector sizes because I thought they would be unlikely to correspond to any particularly good or bad performance points in either Vector implementation.
 
-### Building a vector in UncleJim is faster than building one in PCollections:
+### Building a vector in Paguro is faster than building one in PCollections:
 ```
 10 items: 1.4x faster
 100: 2.8x faster
@@ -19,10 +21,10 @@ Benchmarks below from a quad-core i7-4790K CPU @ 4.00GHz with hyper-threading di
 100000: 7.7x faster
 ```
 
-The numbers show that UncleJim's Vector from Clojure is faster and it scales better than PCollections Vector.    The performance gap increases by a logarithmic factor of a base near 4, which is roughly what was predicted in the Big O analysis above.  I tried running some tests on accessing each item by index and by iterator, but because of the way I ran them, all I could tell is that building the collection took about 3x longer than accessing the data in it once it was built.  This proportion of build time to access time was about equal across the board.
+These numbers suggest that Paguro's Vector from Clojure is faster and it scales better than PCollections Vector.    The performance gap increases by a logarithmic factor of a base near 4, which is roughly what was predicted above.  I tried running some tests on accessing each item by index and by iterator, but because of the way I ran them, all I could tell is that building the collection took about 3x longer than accessing the data in it once it was built.  This proportion of build time to access time was about equal across the board.
 
 ## Data
-I built the vector from Strings using the [`ordinal(int n)`](https://github.com/GlenKPeterson/UncleJim/blob/master/src/main/java/org/organicdesign/fp/FunctionUtils.java#L194) function which takes a little time to produce, but I don't think this makes much difference.
+I built the vector from Strings using the [`ordinal(int n)`](https://github.com/GlenKPeterson/Paguro/blob/master/src/main/java/org/organicdesign/fp/FunctionUtils.java#L194) function which takes a little time to produce, but I don't think this makes much difference.
 
 ```
 java -jar target/benchmarks.jar -wi 5 -i 7
@@ -73,4 +75,4 @@ public PVector<String> buildPVector(PVector<String> empty, int maxIdx) {
 # Further Thoughts
 The Clojure collections also walk the sibling nodes in the internal data trees of these structures to provide iterators.  PCollections starts from the top of the tree doing an index lookup for each item, then increments the index and goes back to the top to look up the next (at least for the list implementation).  This may give Clojure's vector some advantage when iterating.  I look forward to testing that theory.
 
-Clojure's (and Java's) sorted/tree map/set implementations are O(log<sub>2</sub> *n*), so PCollections is likely about as fast for those two collections.  If someone does performance testing to verify these theories, please let me know so I can link to it here.  I plan to come back to this with more tests and data later...
+Clojure's (and Java's) sorted/tree map/set implementations are log<sub>2</sub> *n*, so PCollections is likely about as fast for those two collections.  If someone does performance testing to verify these theories, please let me know so I can link to it here.  I plan to come back to this with more tests and data later...

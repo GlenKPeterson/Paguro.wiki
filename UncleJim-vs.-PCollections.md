@@ -2,7 +2,7 @@ Note: UncleJim is now called Paguro.
 
 [PCollections](http://pcollections.org/) competes only with Paguro's first bullet point: immutable collections, so I'm only going to talk about that in this document.
 
-The PCollections vector (list) is O(log *n*), just like Clojure's vector and hashMap/hashSet.  But Big O notation ignores constant factors and the PCollections vector uses a binary tree which is log<sub>2</sub> *n* while Clojure's vector and hashMap/hashSet use trees with a branching factor of 2 which yields log<sub>32</sub> *n* performance.  Because of that, the Clojure collections should be about 5 times faster than the PCollections ones.
+The PCollections vector (list) is O(log *n*), just like Clojure's vector and hashMap/hashSet.  But Big O notation ignores constant factors and the PCollections vector uses a binary tree which is log<sub>2</sub> *n* while Clojure's vector and hashMap/hashSet use trees with a branching factor of 32 which yields log<sub>32</sub> *n* performance.  Because of that, the Clojure collections should be about 5 times faster than the PCollections ones.
 
 ![Graph of Log base 32 (red) vs. Log base 2 (blue)](https://github.com/GlenKPeterson/Paguro/blob/master/logBase2VsLogBase32.png)
 

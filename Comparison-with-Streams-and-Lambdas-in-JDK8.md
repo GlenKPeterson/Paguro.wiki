@@ -23,4 +23,4 @@ For example: `Fn1<Integer,?>` takes an Integer and the return value is ignored.
 
 * If you want to define data in Java 8, you end up learning the difference between Arrays.asList() and Collections.singletonList(), or defining one-off classes for every kind of data you might need before you start writing any code. Paguro has a tiny data-definition language (like a type-safe JSON) with extensible Tuples to give your data structures meaningful type-safe names with a minimum of code.  With Paguro, you can define your data first (using tuples) and name it later.  Even the initial anonymous definition is checked by the type system.
  
-* You can still use non-destructive Java 8 stream methods on immutable (or unmodifiable) collections if you want to.  Paguro doesn't affect what you do with mutable collections at all.
+* You can still use non-destructive Java 8 stream methods on immutable (or unmodifiable) collections if you want to.  Paguro doesn't affect what you do with java.util mutable collections at all.

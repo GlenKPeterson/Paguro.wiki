@@ -40,7 +40,7 @@ It's sad because choosing the right collection has more to do with performance t
 * HashSet/HashMap: O(1) (or similar) for contains()
 * TreeSet/TreeMap: O(log n) for contains()
 
-If you're looping through a collection or an array, that's O(x).  If you loop within a loop, that's O(x^2).  Consider the case of the java.util.List.containsAll(Collection c).  This method probably shouldn't be there because a List is not suitable for the contains() operation.  The naive implementation would be:
+If you're looping through a collection or an array, that's O(n).  If you loop within a loop, that's O(n^2).  Consider the case of the java.util.List.containsAll(Collection c).  This method probably shouldn't be there because a List is not suitable for the contains() operation.  The naive implementation would be:
 
 ```java
 boolean containsAll(Collection<?> as) {
@@ -80,8 +80,8 @@ What do you have to know to use this benefit in your code?  Only the Big O notat
 
 There is a limit to how many things a human can think about at once.  If you're thinking about arrays, primitives, checked exceptions in lambdas, and all those complexities of looping, you probably aren't thinking about the Big O performance of your algorithms or leveraging collections to bring about miraculous performance improvements where your software needs it the most.  This is where simple, clean functional transformations can radically speed up your code, even as they make it simpler to read and understand.
 
-Whether you use UncleJim's Transforms, or Clojure's Transducers, there is a potential for a simultaneous readability and performance revolution in most code bases.  Java 8 streams can do this as well for the price of a little more complexity (see: [UncleJim vs. Java 8 Streams](https://github.com/GlenKPeterson/UncleJim/wiki/Comparison-with-Streams-and-Lambdas-in-JDK8)).
+Whether you use Paguro's Transforms, or Clojure's Transducers, there is a potential for a simultaneous readability and performance revolution in most code bases.  Java 8 streams can do this as well for the price of a little more complexity (see: [UncleJim vs. Java 8 Streams](https://github.com/GlenKPeterson/Paguro/wiki/Comparison-with-Streams-and-Lambdas-in-JDK8)).
 
 There are timings on the web that show that a for-loop iterates an array three times faster than Java 8's forEach.  But as we just learned, 3x is nothing.  3x is the wrong way of talking about performance.  If you put 100 items in your 3x O(n^2) algorithm it takes the speed from 10,000 down to 3,000 operations.  But going from n^2 to n brings it down to 100 operations.  You keep your 3x, I'll take the Big O difference.
 
-Using the right collection typically results in a performance gain from O(n^2) to O(n), or O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/UncleJim/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).
+Using the right collection typically results in a performance gain from O(n^2) to O(n), or O(n) to O(log n) or similar.  This isn't about writing slower code.  It's about writing faster, safer code on the first pass.  See the [Transformable usage example](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/UsageExampleTest.java#L229).

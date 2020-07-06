@@ -153,6 +153,7 @@ Here, we must think about:
 
 The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.  For me this is a clear win.
 
+There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java){: target=_blank} based on this example for further study.
 
 # Use Itera*ble*s, Not Itera*tor*s
 

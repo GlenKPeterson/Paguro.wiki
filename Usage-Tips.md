@@ -69,7 +69,7 @@ xform(someCollection)
 
 This makes a lightweight transformation builder using the original mutable collection as a data source.  There are no extra layers to slow things down.
 
-#Replace Loops with Transforms
+# Replace Loops with Transforms
 
 This is a great way to simplify your code and prevent bugs at the same time.  For instance this
 ```java
@@ -88,7 +88,7 @@ ImSet<Company> activeCompanies = xform(someUsers)
         .toImSet();
 ```
 
-#Working with Enum values
+# Working with Enum values
 
 Did you know that all Java Enums have a [values() method](https://stackoverflow.com/q/13659217/1128668){: target=_blank} that returns an array of the values of that enum in order?  I often have a code-name field for the items in an enum, with a conversion function to convert from the code to the Enum value like so:
 
@@ -146,7 +146,7 @@ Paguro:
 
 ```
 
-We must think about:
+Here, we must think about:
  * `xformArray()` a transducer to wrap the `values()` function (which returns an array) for Paguro stream processing.
  * Producing an ImMap (Immutable Map)
  * A lambda that says, "for each value, create a pair of Character to Value" which echoes the generic type signature, so there's no surprises.

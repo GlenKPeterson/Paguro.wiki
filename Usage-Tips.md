@@ -102,16 +102,16 @@ public enum ColorVal {
     public Character ch() { return ch; }
 
     // This is a lot of code to make a map!
-    static final Map<Character,ColorVal> charToColorMap;
+    static final Map<Character,ColorVal> charMap;
     static {
         Map<Character,ColorVal> tempMap = new HashMap<>();
         for (ColorVal v : values()) {
             tempMap.put(v.ch(), v);
         }
-        charToColorMap = Collections.unmodifiableMap(tempMap);
+        charMap = Collections.unmodifiableMap(tempMap);
     }
 
-    public static ColorVal fromChar(Character c) { return charToColorMap.get(c); }
+    public static ColorVal fromChar(Character c) { return charMap.get(c); }
 }
 ```
 
@@ -124,7 +124,7 @@ To make the map, we think about at least 5 items:
 
 Is it better with Java 8 Streams?
 ```java
-    static final Map<Character,ColorVal> charToColorMap = Collections.unmodifiableMap(
+    static final Map<Character,ColorVal> charMap = Collections.unmodifiableMap(
             Stream.of(values())
                   .collect(Collectors.toMap(ColorVal::ch, Function.identity())));
 ```
@@ -134,11 +134,11 @@ We use fewer lines of code and don't have to use a static initializer block, so 
  * The Identity Function
  * Streams separate from collections
  * Collectors separate from streams and collections
- * Unmodifiable collections which are filled with methods that throw runtime exceptions.
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.  If you don't use an unmodifiable collection, then you must make it private to prevent accidental modification-in-place.  That's a lot to think about right there.
 
 Here's Paguro:
 ```java
-    static final ImMap<Character,ColorVal> charToColorMapP =
+    static final ImMap<Character,ColorVal> charMapP =
             xformArray(values())
                     .toImMap(v -> tup(v.ch(), v));
 

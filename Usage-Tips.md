@@ -90,7 +90,7 @@ ImSet<Company> activeCompanies = xform(someUsers)
 
 # Working with Enum values
 
-Did you know that all Java Enums have a [values() method](https://stackoverflow.com/q/13659217/1128668){: target=_blank} that returns an array of the values of that enum in order?  I often have a code-name field for the items in an enum, with a conversion function to convert from the code to the Enum value like so:
+Did you know that all Java Enums have a [values() method](https://stackoverflow.com/q/13659217/1128668) that returns an array of the values of that enum in order?  I often have a code-name field for the items in an enum, with a conversion function to convert from the code to the Enum value like so:
 
 ```java
 public enum ColorVal {
@@ -153,7 +153,7 @@ Here, we must think about:
 
 The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.  For me this is a clear win.
 
-There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java){: target=_blank} based on this example for further study.
+There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) based on this example for further study.
 
 # Use Itera*ble*s, Not Itera*tor*s
 

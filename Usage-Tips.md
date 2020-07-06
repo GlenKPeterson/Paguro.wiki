@@ -123,7 +123,6 @@ To make the map, we think about at least 5 items:
  * Unmodifiable collections which are filled with methods that throw runtime exceptions.
 
 Is it better with Java 8 Streams?
-
 ```java
     static final Map<Character,ColorVal> charToColorMap = Collections.unmodifiableMap(
             Stream.of(values())
@@ -131,14 +130,13 @@ Is it better with Java 8 Streams?
 ```
 
 We use fewer lines of code and don't have to use a static initializer block, so that's better.  We also don't have to think about Map vs. HashMap.  But now we must think about:
- * function references
- * Identity Function
+ * Function references
+ * The Identity Function
  * Streams separate from collections
  * Collectors separate from streams and collections
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.
 
-I'm sorry.  It still feels like lots to think about.
-
-Paguro:
+Here's Paguro:
 ```java
     static final ImMap<Character,ColorVal> charToColorMapP =
             xformArray(values())
@@ -153,7 +151,7 @@ Here, we must think about:
 
 The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.  For me this is a clear win.
 
-There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) based on this example for further study.
+There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) that this example was based on.
 
 # Use Itera*ble*s, Not Itera*tor*s
 

@@ -120,7 +120,7 @@ To make the map, we think about at least 5 items:
  * Static initializer blocks
  * A for-loop
  * The method to add an item to the map
- * Unmodifiable collections which are filled with methods that throw runtime exceptions.  If you don't use an unmodifiable collection, then you must make it private to prevent accidental modification-in-place.  That's a lot to think about right there.
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.  If you don't use an unmodifiable collection, then you must make it private to prevent accidental modification-in-place.  Even private, a new coder might be tempted to add just one more item to the map within this class file...  Far better to always use Unmodifiable or Immutable collections.
 
 Is it better with Java 8 Streams?
 ```java

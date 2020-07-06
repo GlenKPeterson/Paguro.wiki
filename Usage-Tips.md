@@ -149,7 +149,9 @@ Here, we must think about:
  * Producing an ImMap (Immutable Map)
  * A lambda that says, "for each value, create a pair of Character to Value" which echoes the generic type signature, so there's no surprises.
 
-The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.  For me this is a clear win.
+The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.
+
+Also, the second bullet point is "Producing a(n Im)Map" which is our goal.  I didn't state that in the previous examples, but I think there's some clarity here about what we're doing that gets obscured by details in the other examples.
 
 There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) that this example was based on.
 

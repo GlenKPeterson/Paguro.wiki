@@ -1,4 +1,4 @@
-DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.  Good test coverage is also highly recommended.  But you wouldn't be here if you didn't do that already...
+DISCLAIMER: Always use source control and have a clean build with all changes committed and pushed before trying anything new.  Good test coverage is also highly recommended.
 
 # Declare Data
 
@@ -87,6 +87,72 @@ ImSet<Company> activeCompanies = xform(someUsers)
         .map(u -> u.getCompany())
         .toImSet();
 ```
+
+#Working with Enum values
+
+Did you know that all Java Enums have a [values() method](https://stackoverflow.com/q/13659217/1128668){: target=_blank} that returns an array of the values of that enum in order?  I often have a code-name field for the items in an enum, with a conversion function to convert from the code to the Enum value like so:
+
+```java
+public enum ColorVal {
+    RED('R'),
+    GREEN('G'),
+    BLUE('B');
+    private final Character ch;
+    ColorVal(Character c) { ch = c; }
+    public Character ch() { return ch; }
+
+    // This is a lot of code to make a map!
+    static final Map<Character,ColorVal> charToColorMap;
+    static {
+        Map<Character,ColorVal> tempMap = new HashMap<>();
+        for (ColorVal v : values()) {
+            tempMap.put(v.ch(), v);
+        }
+        charToColorMap = Collections.unmodifiableMap(tempMap);
+    }
+
+    public static ColorVal fromChar(Character c) { return charToColorMap.get(c); }
+}
+```
+
+To make the map, we think about at least 5 items:
+ * Map interface vs. HashMap implementation
+ * Static initializer blocks
+ * A for-loop
+ * The method to add an item to the map
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.
+
+Is it better with Java 8 Streams?
+
+```java
+    static final Map<Character,ColorVal> charToColorMap = Collections.unmodifiableMap(
+            Stream.of(values())
+                  .collect(Collectors.toMap(ColorVal::ch, Function.identity())));
+```
+
+We use fewer lines of code and don't have to use a static initializer block, so that's better.  We also don't have to think about Map vs. HashMap.  But now we must think about:
+ * function references
+ * Identity Function
+ * Streams separate from collections
+ * Collectors separate from streams and collections
+
+I'm sorry.  It still feels like lots to think about.
+
+Paguro:
+```java
+    static final ImMap<Character,ColorVal> charToColorMapP =
+            xformArray(values())
+                    .toImMap(v -> tup(v.ch(), v));
+
+```
+
+We must think about:
+ * `xformArray()` a transducer to wrap the `values()` function (which returns an array) for Paguro stream processing.
+ * Producing an ImMap (Immutable Map)
+ * A lambda that says, "for each value, create a pair of Character to Value" which echoes the generic type signature, so there's no surprises.
+
+The resulting ImMap is immutable and free to share without worry of mutation-in-place, clear about which methods are deprecated, and easily modifiable by making lightweight copies.  For me this is a clear win.
+
 
 # Use Itera*ble*s, Not Itera*tor*s
 

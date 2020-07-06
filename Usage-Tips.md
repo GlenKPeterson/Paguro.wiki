@@ -153,7 +153,7 @@ The resulting ImMap is immutable and free to share without worry of mutation-in-
 
 Also, the second bullet point is "Producing a(n Im)Map" which is our goal.  I didn't state that in the previous examples, but I think there's some clarity here about what we're doing that gets obscured by details in the other examples.
 
-There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) that this example was based on.
+There is a commented [unit test](https://github.com/GlenKPeterson/Paguro/blob/master/src/test/java/org/organicdesign/fp/TradJavaStreamComparisonTest.java) that this example was based on.  The unit test takes this example further by extending the map for different uses.
 
 # Use Itera*ble*s, Not Itera*tor*s
 

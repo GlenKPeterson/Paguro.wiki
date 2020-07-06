@@ -120,7 +120,7 @@ To make the map, we think about at least 5 items:
  * Static initializer blocks
  * A for-loop
  * The method to add an item to the map
- * Unmodifiable collections which are filled with methods that throw runtime exceptions.
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.  If you don't use an unmodifiable collection, then you must make it private to prevent accidental modification-in-place.  That's a lot to think about right there.
 
 Is it better with Java 8 Streams?
 ```java
@@ -134,7 +134,7 @@ We use fewer lines of code and don't have to use a static initializer block, so 
  * The Identity Function
  * Streams separate from collections
  * Collectors separate from streams and collections
- * Unmodifiable collections which are filled with methods that throw runtime exceptions.  If you don't use an unmodifiable collection, then you must make it private to prevent accidental modification-in-place.  That's a lot to think about right there.
+ * Unmodifiable collections which are filled with methods that throw runtime exceptions.
 
 Here's Paguro:
 ```java

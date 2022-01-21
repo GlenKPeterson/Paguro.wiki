@@ -3,13 +3,13 @@ You're no longer forced to end up with a mutable collection, but even if you cho
 Paguro's `.toImList()` is not just briefer, it also returns an `ImList` with the mutator methods deprecated.
 
 * There are dead-ends to Java's stream evaluation.
-For instance Java's `Optional<T>.ifPresent()` and `ifPresentOrElse()` methods return void.
-Paguro's `Option<T>` encourages using:
-```java
-x = myOption.match(it -> it.doOrReturnSomething()
-                   () -> /* do or return something else */)
-```
-Plus you can throw checked exceptions from Paguro's lambdas without any fuss (see below).
+  For instance Java's `Optional<T>.ifPresent()` and `ifPresentOrElse()` methods return void.
+  Paguro's `Option<T>` encourages using:
+  ```java
+  x = myOption.match(it -> it.doOrReturnSomething()
+                     () -> /* do or return something else */)
+  ```
+  Plus you can throw checked exceptions from Paguro's lambdas without any fuss (see below).
 
 * If you later add or remove a few items, Java's Unmodifiable collections require an expensive defensive copy of the entire collection.
 The Clojure-derived collections in Paguro only duplicate the tiny area of the collection that was changed.

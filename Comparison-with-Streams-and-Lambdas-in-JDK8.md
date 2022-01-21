@@ -4,7 +4,7 @@ Paguro's `.toImList()` is not just briefer, it also returns an `ImList` with the
 
 * There are dead-ends to Java's stream evaluation.
   For instance Java's `Optional<T>.ifPresent()` and `ifPresentOrElse()` methods return void.
-  Paguro's `Option<T>` encourages using:
+  Paguro's `Option<T>` returns a value so you can keep evaluating forever if you like:
   ```java
   x = myOption.match(it -> it.doOrReturnSomething()
                      () -> /* do or return something else */)
